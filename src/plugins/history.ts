@@ -3,6 +3,10 @@ import Config, {Options} from "../config";
 import {Plugin} from '../plugin.type';
 import {LifecycleContext} from "../core.types";
 
+// default cap on stored past states, so long-running machines do not grow without bound.
+// Pass an explicit max to change it; 0 or null disables the limit.
+export const DEFAULT_MAX_HISTORY = 1000;
+
 export default function(options: Options): Plugin {
   options = options || {};
 
@@ -13,7 +17,7 @@ export default function(options: Options): Plugin {
     forward    = camelize.prepended(past,   'forward'),
     canBack    = camelize.prepended('can',   back),
     canForward = camelize.prepended('can',   forward),
-    max        = options.max;
+    max        = options.max === undefined ? DEFAULT_MAX_HISTORY : options.max;
 
   const plugin: Plugin = {
 

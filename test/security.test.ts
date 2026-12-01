@@ -57,3 +57,27 @@ test('transition names that would overwrite instance members are rejected', () =
   expect(fsm.state).toBe('b');
 
 });
+
+//-------------------------------------------------------------------------------------------------
+
+import StateMachineHistory from '../src/plugins/history';
+
+test('history is capped by default so it cannot grow without bound', () => {
+
+  const fsm = new StateMachine({
+    init: 'a',
+    transitions: [
+      { name: 'ping', from: 'a', to: 'b' },
+      { name: 'pong', from: 'b', to: 'a' }
+    ],
+    plugins: [StateMachineHistory()]
+  });
+
+  for (let i = 0; i < 2100; i++) {
+    fsm.ping();
+    fsm.pong();
+  }
+
+  expect((fsm as any).history.length).toBeLessThanOrEqual(1000);
+
+});

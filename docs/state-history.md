@@ -81,8 +81,8 @@ A full set of [Lifecycle Events](lifecycle-events.md) will still apply when trav
 
 ## Limiting History
 
-By default, the state machine history is unbounded and will continue to grow until cleared. You
-can limit storage to only the last N states by configuring the plugin:
+By default, the state machine keeps only the last 1000 states in history. You can change the
+limit by configuring the plugin:
 
 ``` javascript
   var fsm = new StateMachine({
@@ -91,6 +91,8 @@ can limit storage to only the last N states by configuring the plugin:
     ]
   })
 ```
+
+Pass `max: 0` or `max: null` to remove the limit (history then grows until cleared).
 
 ## Customizing History
 
