@@ -28,11 +28,13 @@ class Config {
 
     this.states      = [];
     this.transitions = [];
-    this.map         = {};
+    // null-prototype maps: state/transition names come from the config and may be
+    // "__proto__", "constructor", etc. Plain objects would let them reach Object.prototype
+    this.map         = Object.create(null);
     this.defaults    = StateMachine.defaults;
     this.options     = options_; // preserving original options can be useful (e.g dotify plugin)
     this.lifecycle   = Config.configureLifecycle();
-    this.map[this.defaults.wildcard] = {};
+    this.map[this.defaults.wildcard] = Object.create(null);
 
     this.init        = this.configureInitTransition(options_.init);
     this.data        = this.configureData(options_.data);
@@ -53,7 +55,7 @@ class Config {
     if (!this.map[name]) {
       this.states.push(name);
       this.addStateLifecycleNames(name);
-      this.map[name] = {};
+      this.map[name] = Object.create(null);
     }
   }
 
@@ -116,12 +118,14 @@ class Config {
   }
 
   private static configureLifecycle(): LifeCycle {
+    // per-state / per-transition keys are added later, so every map is null-prototype
+    const map = (entries: Record<string, string>) => Object.assign(Object.create(null), entries);
     return {
-      onBefore: { transition: 'onBeforeTransition' },
-      onAfter:  { transition: 'onAfterTransition'  },
-      onEnter:  { state:      'onEnterState'       },
-      onLeave:  { state:      'onLeaveState'       },
-      on:       { transition: 'onTransition'       }
+      onBefore: map({ transition: 'onBeforeTransition' }),
+      onAfter:  map({ transition: 'onAfterTransition'  }),
+      onEnter:  map({ state:      'onEnterState'       }),
+      onLeave:  map({ state:      'onLeaveState'       }),
+      on:       map({ transition: 'onTransition'       })
     };
   }
 

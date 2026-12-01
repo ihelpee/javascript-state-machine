@@ -1,0 +1,41 @@
+/// <reference types="jest" />
+import StateMachine from '../src/app/app';
+
+//-------------------------------------------------------------------------------------------------
+
+test('state and transition names like __proto__ do not pollute Object.prototype', () => {
+
+  // config may come from untrusted JSON, so reserved keys must stay local to the machine
+  const config = JSON.parse(
+    '{"init":"a","transitions":[{"name":"polluted","from":"__proto__","to":"b"},{"name":"constructor","from":"a","to":"__proto__"}]}'
+  );
+
+  const fsm = new StateMachine(config);
+
+  expect(fsm.state).toBe('a');
+  expect((Object.prototype as any).polluted).toBeUndefined();
+  expect(({} as any).polluted).toBeUndefined();
+  expect(({} as any).constructor).toBe(Object);
+
+});
+
+export {};
+
+//-------------------------------------------------------------------------------------------------
+
+import visualize from '../src/plugins/visualize';
+
+test('visualize escapes state names so they cannot inject DOT attributes', () => {
+
+  const evil = 'a" [URL="https://evil.example/x"] ; "b';
+  const fsm = new StateMachine({
+    init: evil,
+    transitions: [{ name: 'go', from: evil, to: 'z' }]
+  });
+
+  const dot = visualize(fsm);
+
+  expect(dot).toContain('"a\\" [URL=\\"https://evil.example/x\\"] ; \\"b"');
+  expect(dot).not.toContain('"a" [URL=');
+
+});
