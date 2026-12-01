@@ -7,7 +7,7 @@ test('state and transition names like __proto__ do not pollute Object.prototype'
 
   // config may come from untrusted JSON, so reserved keys must stay local to the machine
   const config = JSON.parse(
-    '{"init":"a","transitions":[{"name":"polluted","from":"__proto__","to":"b"},{"name":"constructor","from":"a","to":"__proto__"}]}'
+    '{"init":"a","transitions":[{"name":"polluted","from":"__proto__","to":"b"},{"name":"other","from":"a","to":"__proto__"}]}'
   );
 
   const fsm = new StateMachine(config);
@@ -37,5 +37,23 @@ test('visualize escapes state names so they cannot inject DOT attributes', () =>
 
   expect(dot).toContain('"a\\" [URL=\\"https://evil.example/x\\"] ; \\"b"');
   expect(dot).not.toContain('"a" [URL=');
+
+});
+
+//-------------------------------------------------------------------------------------------------
+
+test('transition names that would overwrite instance members are rejected', () => {
+
+  for (const name of ['state', 'can', 'transitions', 'constructor', 'is']) {
+    expect(() => new StateMachine({
+      init: 'a',
+      transitions: [{ name, from: 'a', to: 'b' }]
+    })).toThrow(/reserved/);
+  }
+
+  // ordinary names still work
+  const fsm = new StateMachine({ init: 'a', transitions: [{ name: 'go', from: 'a', to: 'b' }] });
+  fsm.go();
+  expect(fsm.state).toBe('b');
 
 });

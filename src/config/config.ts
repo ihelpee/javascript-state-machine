@@ -10,6 +10,13 @@ import {
 } from "./config.types";
 import {State, Transition} from "../core.types";
 
+// names used by the state machine instance itself or inherited from Object.prototype
+const RESERVED_NAMES: string[] = [
+  '_fsm', 'state', 'is', 'can', 'cannot', 'observe', 'transitions',
+  'allTransitions', 'allStates', 'onInvalidTransition', 'onPendingTransition',
+  '__proto__', 'constructor', 'prototype', 'hasOwnProperty', 'toString', 'valueOf',
+];
+
 class Config {
   public options: Options | Record<string, unknown>;
   public defaults: DefaultConfig;
@@ -78,6 +85,10 @@ class Config {
    * @private
    */
   private addTransition(name) {
+    // transition names become instance methods; these would overwrite internal
+    // members or Object.prototype members, so refuse them up front
+    if (RESERVED_NAMES.indexOf(camelize(name)) >= 0)
+      throw Error(`transition name "${name}" is reserved`);
     if (this.transitions.indexOf(name) < 0) {
       this.transitions.push(name);
       this.addTransitionLifecycleNames(name);
