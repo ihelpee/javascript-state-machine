@@ -1,8 +1,10 @@
 import {State} from "../../core.types";
 import {DotConfig} from "./visualize.types";
 
+// Escape backslashes and double quotes so a state/transition name cannot
+// close the DOT string and inject attributes (e.g. URL=..., which Graphviz turns into links)
 function quote(name: string): string {
-  return "\"" + name + "\""
+  return "\"" + String(name).replace(/\\/g, "\\\\").replace(/"/g, "\\\"") + "\""
 }
 
 function getState(state: State): string {

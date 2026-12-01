@@ -2,9 +2,9 @@ import nodeResolve from '@rollup/plugin-node-resolve'
 import { resolve } from 'path'
 import commonjs from '@rollup/plugin-commonjs'
 import json from '@rollup/plugin-json'
-import typescript from 'rollup-plugin-typescript2'
+import typescript from '@rollup/plugin-typescript'
 import pkg from './package.json'
-import { terser } from 'rollup-plugin-terser'
+import terser from '@rollup/plugin-terser'
 
 function getOutputFileName(fileName, isProd = false) {
     return isProd ? fileName.replace(/\.js$/, '.min.js') : fileName
@@ -16,11 +16,15 @@ const ROOT = resolve(__dirname, '.');
 
 const PLUGINS = [
     typescript({
-       useTsconfigDeclarationDir: true,
-       tsconfigOverride: {
+       tsconfig: './tsconfig.json',
+       include: ['src/**/*.ts'],
+       exclude: ['test/**', 'examples/**', 'scripts/**', '**/*.d.ts'],
+       compilerOptions: {
            allowJs: false,
-           includes: ['src'],
-           exclude: ['tests', 'examples', '*.js', 'scripts'],
+           noEmit: false,
+           declaration: false,
+           declarationDir: null,
+           outDir: null,
            esModuleInterop: true,
        },
     }),

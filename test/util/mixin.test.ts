@@ -18,6 +18,19 @@ test('mixin', () => {
 
 //-------------------------------------------------------------------------------------------------
 
+test('mixin does not change the prototype of the target via __proto__', () => {
+
+  const untrusted = JSON.parse('{"__proto__": {"polluted": true}, "safe": 1}');
+  const target = mixin({}, untrusted);
+
+  expect(target.safe).toBe(1);
+  expect(Object.getPrototypeOf(target)).toBe(Object.prototype);
+  expect(({} as any).polluted).toBeUndefined();
+
+});
+
+//-------------------------------------------------------------------------------------------------
+
 test('mixin only mixes in owned properties', () => {
 
   const MyClass = function(this, name) { this.name = name }
