@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "contracts": [
+    {
+      "file": ".prumo/contract/oracle-no-src.contract.ts",
+      "sha256": "15f9fab073737e22eb73838771003cd6e8cfd355305cbceb387f486a566c1250",
+      "approvedBy": "alexgotardi",
+      "frozenOn": "2026-12-02",
+      "rules": [
+        "R-app-001",
+        "R-config-001",
+        "R-fsm-001",
+        "R-plugins-001"
+      ],
+      "signed": false,
+      "verified": false,
+      "approvalSource": "unverified"
+    }
+  ]
+}

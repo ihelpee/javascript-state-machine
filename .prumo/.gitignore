@@ -1,0 +1,15 @@
+# Local runtime artifacts (gate + harness meta)
+prumo.json
+last-report.json
+ledger.json
+*.log
+# Derived SQLite indexes, rebuilt from the governance files
+lifecycle-index.sqlite*
+coverage-index.sqlite*
+# Local session evidence (prumo gaps consultations)
+session/
+
+# The badge is an intentionally public artifact — do NOT ignore it.
+# Patterns here are relative to this directory: the right exception is "!badge.svg"
+# ("!.prumo/badge.svg" would only work in the repository root .gitignore).
+!badge.svg

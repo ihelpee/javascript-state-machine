@@ -33,3 +33,6 @@ original
 coverage
 .nyc_output
 *.swp
+
+# worktrees de trabalho, um por tarefa (Prumo)
+.worktrees/
