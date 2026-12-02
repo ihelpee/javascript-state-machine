@@ -6,6 +6,13 @@
       "reason": "Freeze local aprovado pelo owner na sessão codex/setup-oracle-baseline; assinatura criptográfica aguarda disponibilidade do Prumo Cloud",
       "expires": "2027-03-02",
       "approvedBy": "Alex Gotardi <a@ihelpee.com>"
+    },
+    {
+      "rule": "approval-unverified",
+      "target": ".prumo/contract/module-intents.contract.ts",
+      "reason": "Freeze local aprovado pelo owner na sessão codex/module-intents; assinatura criptográfica aguarda disponibilidade do Prumo Cloud",
+      "expires": "2027-03-02",
+      "approvedBy": "Alex Gotardi <a@ihelpee.com>"
     }
   ]
 }
