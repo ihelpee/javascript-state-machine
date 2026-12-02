@@ -1,12 +1,14 @@
 import mixin from './util/mixin';
+import JSM from './jsm';
+import Config from './config/config';
 
 /**
  * build takes in a target object and adds the properties and methods
  * of the plugins inside the config to the target object.
- * @param target
- * @param config
+ * @param target the state machine instance
+ * @param config the machine configuration
  */
-export function build(target, config) {
+export function build(target: any, config: Config) {
   const { plugins } = config;
   if (Array.isArray(plugins) && plugins.length > 0) {
     plugins.forEach((plugin) => {
@@ -25,7 +27,7 @@ export function build(target, config) {
  * @param name the method name to be executed inside the plugin
  * @param additional additional arguments to be used for the plugin
  */
-export function hook(fsm, name: string, additional?: any|any[]) {
+export function hook(fsm: JSM, name: string, additional?: any|any[]) {
   const plugins = fsm.config.plugins;
   let args = [fsm.context];
 

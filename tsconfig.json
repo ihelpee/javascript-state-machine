@@ -3,35 +3,22 @@
     "declaration": true,
     "declarationDir": "./dist",
     "module": "ESNext",
-//    "module": "es2015",
-//    "module": "commonjs",
-//    "noImplicitAny": true,
     "outDir": "./dist",
-    "target": "es5",
-    "lib": ["es6", "es2017", "dom"],
-    // https://github.com/axios/axios/issues/1221
-    "moduleResolution": "node",
-//    "types": ["javascript-state-machine"],
+    "target": "es2019",
+    "lib": ["es2020", "dom"],
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
-    "typeRoots": [ "./types", "./node_modules/@types"],
+    "typeRoots": ["./node_modules/@types"],
 
-    // epos config
-    "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
-//    "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
-//    "module": "esnext",
-//    "moduleResolution": "node",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noImplicitAny": false,
+    "noImplicitAny": true,
     "noEmit": true
   },
-  "include": [
-    "src/**/*",
-    "./package.json"
-  ],
-  "exclude": ["node_modules", "typings", "test"]
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "test"]
 }

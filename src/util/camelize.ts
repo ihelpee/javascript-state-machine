@@ -15,7 +15,7 @@ function camelize(label: string): string {
     return label;
 
   let result = words[0].toLowerCase();
-  words.slice(1).forEach((word, el) => {
+  words.slice(1).forEach((word) => {
     result += word.charAt(0).toUpperCase() + word.substring(1).toLowerCase();
   })
 

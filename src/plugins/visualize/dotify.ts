@@ -1,5 +1,5 @@
 import {State} from "../../core.types";
-import {DotConfig} from "./visualize.types";
+import {DotConfig, DotEdge} from "./visualize.types";
 
 // Escape backslashes and double quotes so a state/transition name cannot
 // close the DOT string and inject attributes (e.g. URL=..., which Graphviz turns into links)
@@ -11,7 +11,7 @@ function getState(state: State): string {
   return "  " + quote(state) + ";"
 }
 
-function getEdgeAttrs(edge): string {
+function getEdgeAttrs(edge: DotEdge): string {
   const output: string[] = [];
 
   Object.keys(edge).sort().forEach((key) => {
@@ -23,8 +23,8 @@ function getEdgeAttrs(edge): string {
   return output.length > 0 ? " [ " + output.join(" ; ") + " ]" : "";
 }
 
-function getEdge(edge) {
-  return "  " + quote(edge.from) + " -> " + quote(edge.to) + getEdgeAttrs(edge) + ";"
+function getEdge(edge: DotEdge): string {
+  return "  " + quote(edge.from) + " -> " + quote(String(edge.to)) + getEdgeAttrs(edge) + ";"
 }
 
 export default function dotify(dotcfg?: DotConfig): string {
@@ -35,8 +35,7 @@ export default function dotify(dotcfg?: DotConfig): string {
     states      = dotcfg.states || [],
     transitions = dotcfg.transitions || [],
     rankdir     = dotcfg.rankdir,
-    output: any[]      = [];
-  let n, max;
+    output: string[]      = [];
 
   output.push("digraph " + quote(name) + " {")
 

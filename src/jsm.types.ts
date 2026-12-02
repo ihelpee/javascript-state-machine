@@ -21,15 +21,15 @@ export interface IFsm {
   state: State;
   observers: Observer[];
 
-  init(args): void;
+  init(args: any[]): void;
   is(state: string|string[]): boolean;
   isPending(): boolean;
-  can(transition: string): boolean;
-  cannot(transition): boolean;
+  can(transition: string, ...args: any[]): boolean;
+  cannot(transition: string, ...args: any[]): boolean;
   allStates(): string[];
   allTransitions(): string[];
   transitions(): string[];
-  observe(args): void;
+  observe(args: any[] | IArguments): void;
   onInvalidTransition(this: IFsm, transition: string, from: string, to: string): Exception;
   onPendingTransition(this: IFsm, transition: string, from: string, to: string): Exception;
 }

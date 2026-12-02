@@ -1,0 +1,9 @@
+{
+  "name": "fsm-consumer-check",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@ihelpee/javascript-state-machine": "file:../../../ihelpee-javascript-state-machine-3.0.0.tgz",
+    "typescript": "^5.6.3"
+  }
+}

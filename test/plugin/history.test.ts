@@ -95,7 +95,7 @@ test('history with configurable names', () => {
       { name: 'condense', from: 'gas',    to: 'liquid' }
     ],
     plugins: [
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       new StateMachineHistory({ name: 'memory', future: 'yonder' })
     ]
   })
@@ -134,7 +134,7 @@ test('history, by default, just keeps growing', () => {
       { name: 'condense', from: 'gas',    to: 'liquid' }
     ],
     plugins: [
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       new StateMachineHistory()
     ]
   })
@@ -164,7 +164,7 @@ test('history can be limited to N entries', () => {
       { name: 'condense', from: 'gas',    to: 'liquid' }
     ],
     plugins: [
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       new StateMachineHistory({ max: 3 })
     ]
   })
@@ -271,7 +271,7 @@ test('history back and forward', () => {
 //-------------------------------------------------------------------------------------------------
 test('history back and forward lifecycle events', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger(),
     fsm = new StateMachine({
       init: 'A',
@@ -409,7 +409,7 @@ test('history can be used with a singleton state machine applied to existing obj
     name: 'jake'
   }
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   fsm = StateMachine.apply(fsm, {
     init: 'solid',
     transitions: [
@@ -424,30 +424,30 @@ test('history can be used with a singleton state machine applied to existing obj
   })
 
   expect(fsm.name).toBe('jake')
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.state).toBe('solid')
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.history).toEqual([ 'solid' ])
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   fsm.melt();
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.state).toBe('liquid')
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.history).toEqual([ 'solid', 'liquid' ])
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   fsm.vaporize();
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.state).toBe('gas')
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.history).toEqual([ 'solid', 'liquid', 'gas' ])
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   fsm.condense()
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.state).toBe('liquid')
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.history).toEqual([ 'solid', 'liquid', 'gas', 'liquid' ])
 
 })

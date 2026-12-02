@@ -19,18 +19,20 @@ class JSM implements IFsm {
 
   private pending: boolean;
 
-  constructor(context, config: Config) {
+  /** per-event cache of interested observers, invalidated on observe() */
+  private observerCache: Map<string, Record<string, any>[]> | null;
+
+  constructor(context: any, config: Config) {
     this.context = context;
     this.config    = config;
     this.state     = config.init.from;
     this.observers = [context];
 
     this.pending = false;
+    this.observerCache = null;
   }
 
-  public init(args): void {
-    // console.log(args);
-    // console.log(this.config.data.apply(this.context, args));
+  public init(args: any[]): boolean | Promise<boolean> | undefined {
     mixin(this.context, this.config.data.apply(this.context, args));
     plugin.hook(this, 'init');
     if (this.config.init.active)
@@ -59,20 +61,52 @@ class JSM implements IFsm {
    * can queries if the transition can be executed. If the machine state is pending,
    * then no, otherwise, seeks if the transition is allowed depending on the current
    * state of the machine.
+   *
+   * This is a query method and must never throw: if the transition resolves its
+   * destination through a function that throws when probed (e.g. it requires
+   * arguments), can() reports false instead of propagating the error. Note that
+   * for conditional transitions (`to` as a function) the function IS evaluated
+   * during this query, so pass the same arguments you would pass to the
+   * transition itself when the destination depends on them.
    * @param transition the transition name
-   * @returns {boolean}
+   * @param args optional arguments forwarded to a conditional `to` function
+   * @returns {boolean} verification result
    */
-  public can(transition: string): boolean {
-    return !this.isPending() && !!this.seek(transition);
+  public can(transition: string, ...args: any[]): boolean {
+    if (this.isPending())
+      return false;
+
+    const entry = this.config.transitionFor(this.state, transition);
+    // no mapping for the current state: transition is simply not available
+    if (!entry)
+      return false;
+
+    // static destination: no user code runs, no failure possible
+    const to = entry.to;
+    if (to === undefined || to === null)
+      return false;
+    if (typeof to !== 'function')
+      return true;
+
+    // conditional destination: probe the function, treating a throw as "not available"
+    try {
+      const destination = to.apply(this.context, args);
+      return destination !== undefined && destination !== null;
+    } catch {
+      // the condition function requires arguments or is not probe-safe;
+      // treat the transition as unavailable rather than throwing from a query
+      return false;
+    }
   }
 
   /**
    * cannot does the opposite of can, see there for details.
    * @param transition the transition name
-   * @returns {boolean}
+   * @param args optional arguments forwarded to a conditional `to` function
+   * @returns {boolean} verification result
    */
-  public cannot(transition): boolean {
-    return !this.can(transition);
+  public cannot(transition: string, ...args: any[]): boolean {
+    return !this.can(transition, ...args);
   }
 
   /** allStates returns all the potential states that
@@ -118,13 +152,37 @@ class JSM implements IFsm {
       return to;
   }
 
-  public fire(transition: string, args?: any | any[]) {
-    const toDestination = this.seek(transition, args);
-    if (toDestination && typeof toDestination.then === 'function') {
-      return toDestination.then((output) => this.transit(transition, this.state, output, args));
-    } else {
-      return this.transit(transition, this.state, toDestination, args);
+  /**
+   * fire executes a transition, running the full lifecycle observer chain.
+   *
+   * Return contract (kept for backward compatibility, now precisely typed):
+   * - `true` when the transition completed synchronously;
+   * - `false` when a lifecycle observer halted it by returning `false`;
+   * - a `Promise<boolean>` settling with the same values when any lifecycle
+   *   observer is asynchronous.
+   *
+   * Note: the synchronous shape is the historical contract that synchronous
+   * consumers rely on (`if (fsm.go()) ...`). When any observer in the chain is
+   * async, the returned value is always a Promise and should be awaited.
+   *
+   * Invalid transitions and transitions fired while another one is still in
+   * progress throw through `onInvalidTransition` / `onPendingTransition`.
+   *
+   * @param transition the transition name
+   * @param args arguments forwarded to the lifecycle observers
+   * @returns {boolean | Promise<boolean>} transition outcome, see above
+   */
+  public fire(transition: string, args?: any | any[]): boolean | Promise<boolean> {
+    // normalize: callers may pass varargs or a single array; observers always
+    // receive (lifecycle, ...userArgs) spread, never a nested array
+    if (Array.isArray(args) && args.length > 0 && Array.isArray(args[0])) {
+      args = args[0];
     }
+    const toDestination = this.seek(transition, args);
+    if (toDestination && typeof (toDestination as Promise<any>).then === 'function') {
+      return Promise.resolve(toDestination).then((output: any) => this.transit(transition, this.state, output, args));
+    }
+    return this.transit(transition, this.state, toDestination, args);
   }
 
   /**
@@ -210,9 +268,9 @@ class JSM implements IFsm {
    * @returns {Error} the result
    * @private
    */
-  private failTransit(result): Error { this.pending = false; throw result; }
+  private failTransit(result: Error): never { this.pending = false; throw result; }
 
-  private doTransit(lifecycle) { this.state = lifecycle.to; }
+  private doTransit(lifecycle: LifecycleContext) { this.state = lifecycle.to; }
 
   /**
    * observe attaches an observer to the list of observers.
@@ -223,29 +281,71 @@ class JSM implements IFsm {
    * as the value.
    * @param args
    */
-  public observe(args) {
+  /**
+   * observe attaches an observer to the list of observers.
+   * If the number of arguments is 2, the first would be
+   * the lifecycle name, second would be the observer. If
+   * the number of arguments is 1, then the observer should be
+   * an object with the lifecycle as key, the observer function
+   * as the value. Any other shape is rejected with a clear error
+   * instead of being silently swallowed.
+   * @param args
+   */
+  public observe(args: any[] | IArguments) {
     if (args.length === 2) {
-      const observer = {};
-      observer[args[0]] = args[1];
+      const [event, observer] = args;
+      if (typeof event !== 'string' || event.length === 0)
+        throw new Exception('observe: the event name must be a non-empty string', event);
+      if (typeof observer !== 'function')
+        throw new Exception('observe: the observer for "' + event + '" must be a function', event);
+      const entry: Record<string, any> = {};
+      entry[event] = observer;
+      this.observers.push(entry);
+      this.invalidateObserverCache();
+    }
+    else if (args.length === 1) {
+      const observer = args[0];
+      if (typeof observer !== 'object' || observer === null)
+        throw new Exception('observe: the observer must be an object keyed by lifecycle event', observer);
       this.observers.push(observer);
+      this.invalidateObserverCache();
     }
     else {
-      this.observers.push(args[0]);
+      throw new Exception('observe: expected (event, callback) or (observerObject), got ' + args.length + ' arguments');
     }
   }
 
   /**
-   * observersForEvent constructs a list of observers that are interested
-   * in the given event.
-   * @param {string} event the event name
-   * @returns {[string, Observer[], bool]} the event, list of observers, true
+   * invalidateObserverCache drops the per-event observer cache. Called whenever
+   * a new observer is attached, so dynamically added observers are honored.
    * @private
    */
-  private observersForEvent(event: string): EventItem { // TODO: this could be cached
-    const result = this.observers.filter((observer) => observer[event]);
+  private invalidateObserverCache(): void {
+    this.observerCache = null;
+  }
+
+  /**
+   * observersForEvent returns the list of observers interested in the given
+   * event. The scan of the observer list is cached per event name and
+   * invalidated when observers change; the queue handed to observeEvents is a
+   * copy, because observeEvents consumes it with shift() as it runs.
+   * @param {string} event the event name
+   * @returns {EventItem} the event and a fresh queue of its observers
+   * @private
+   */
+  private observersForEvent(event: string): EventItem {
+    if (!this.observerCache)
+      this.observerCache = new Map<string, Record<string, any>[]>();
+
+    let subscribers = this.observerCache.get(event);
+    if (!subscribers) {
+      subscribers = (this.observers as unknown as Record<string, any>[]).filter((observer) => observer[event]);
+      this.observerCache.set(event, subscribers);
+    }
+
     return {
       event,
-      observers: result,
+      observers: subscribers.slice(),
       pluggable: true,
     };
   }
@@ -258,7 +358,7 @@ class JSM implements IFsm {
    * @param previousResult
    * @private
    */
-  private observeEvents(eventQueue: EventObserverQueue, args: [LifecycleContext, ...any], previousEvent?: string | null | undefined, previousResult?: undefined | boolean) {
+  private observeEvents(eventQueue: EventObserverQueue, args: [LifecycleContext, ...any], previousEvent?: string | null | undefined, previousResult?: undefined | boolean): any {
     // Recursively dequeue the event queue
 
     // Stopping condition

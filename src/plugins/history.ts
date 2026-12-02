@@ -1,5 +1,5 @@
 import camelize from '../util/camelize';
-import Config, {Options} from "../config";
+import {Options} from "../config";
 import {Plugin} from '../plugin.type';
 import {LifecycleContext} from "../core.types";
 

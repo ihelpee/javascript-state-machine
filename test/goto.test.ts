@@ -13,7 +13,7 @@ function goto(state) {
 
 test('gotoTest transition', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'A',
@@ -72,7 +72,7 @@ test('gotoTest transition', () => {
 
 test('goto can have additional arguments', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'A',
@@ -130,7 +130,7 @@ test('goto can go to an unknown state', () => {
 
 test('goto can be configured with a custom name', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'A',

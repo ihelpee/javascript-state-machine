@@ -10,7 +10,7 @@ test('github issue #12 - transition return values', () => {
     ],
     methods: {
       onBeforeCancelled: function() { return false; },
-      onBeforeAsync:     function() { return new Promise(function(resolve, reject) {}); }
+      onBeforeAsync:     function() { return new Promise<void>(function() {}); }
     }
   });
 
@@ -58,13 +58,13 @@ test('github issue #17 - exceptions in lifecycle events are NOT swallowed', () =
 test('github issue #19 - lifecycle events have correct this when applying StateMachine to a custom class', () => {
 
   const FSM = function() {
-    // @ts-ignore
+    // @ts-expect-error transition name is generated/dynamic
     this.stepped = false;
-    // @ts-ignore
+    // @ts-expect-error transition name is generated/dynamic
     // this._fsm();
   }
 
-  FSM.prototype.onStep = function(lifecycle) { this.stepped = true }
+  FSM.prototype.onStep = function() { this.stepped = true }
 
   const FSM2 = StateMachine.factory(FSM, {
     transitions: [

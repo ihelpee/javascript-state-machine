@@ -19,14 +19,14 @@ test('empty state machine', () => {
 //
 //   const fsm = StateMachine() // NOTE: missing 'new'
 //
-//   // @ts-ignore
+//   // @ts-expect-error transition name is generated/dynamic
 //   expect(fsm.state).toBe('none');
 //
-//   // @ts-ignore
+//   // @ts-expect-error transition name is generated/dynamic
 //   expect(fsm.allStates()).toEqual([ 'none' ]);
-//   // @ts-ignore
+//   // @ts-expect-error transition name is generated/dynamic
 //   expect(fsm.allTransitions()).toEqual([ ]);
-//   // @ts-ignore
+//   // @ts-expect-error transition name is generated/dynamic
 //   expect(fsm.transitions()).toEqual([ ]);
 //
 // })
@@ -37,17 +37,17 @@ test('empty state machine - applied to existing object', () => {
 
   let fsm = {};
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   fsm = StateMachine.apply(fsm);
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.state).toBe('none');
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.allStates()).toEqual([ 'none' ]);
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.allTransitions()).toEqual([ ]);
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(fsm.transitions()).toEqual([ ]);
 
 });
@@ -56,10 +56,10 @@ test('empty state machine - applied to existing object', () => {
 
 test('empty state machine factory', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const FSM = StateMachine.factory();
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const fsm = new FSM();
 
   expect(fsm.state).toBe('none');
@@ -72,10 +72,10 @@ test('empty state machine factory', () => {
 
 test('empty state machine factory - applied to existing class', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const BaseClass = function() { this.bar = 'foo' };
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const FSM = StateMachine.factory(BaseClass)
 
   const fsm = new FSM()

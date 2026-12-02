@@ -1,63 +1,57 @@
-# Javascript State Machine
+# Javascript State Machine (@ihelpee fork)
 
-[![NPM version](https://badge.fury.io/js/javascript-state-machine.svg)](https://badge.fury.io/js/javascript-state-machine)
-[![Build Status](https://travis-ci.org/jakesgordon/javascript-state-machine.svg?branch=master)](https://travis-ci.org/jakesgordon/javascript-state-machine)
+[![NPM version](https://badge.fury.io/js/@ihelpee%2Fjavascript-state-machine.svg)](https://www.npmjs.com/package/@ihelpee/javascript-state-machine)
+[![CI](https://github.com/ihelpee/javascript-state-machine/actions/workflows/ci.yml/badge.svg)](https://github.com/ihelpee/javascript-state-machine/actions/workflows/ci.yml)
 
-A library for finite state machines.
+A library for finite state machines, rewritten in TypeScript. This fork of
+[jakesgordon/javascript-state-machine](https://github.com/jakesgordon/javascript-state-machine)
+keeps the v3 API and adds:
+
+- **TypeScript-first**: strict types, and a `defineMachine` helper that infers
+  transition methods and state unions from your config;
+- **Triple build**: ESM (`import`), CJS (`require`) and UMD (`<script>`) with
+  generated `.d.ts` — validated on every commit by a consumer test that packs,
+  installs and type-checks the library from the outside;
+- **Hardening**: prototype-pollution-safe maps, reserved-name rejection, capped
+  history, DOT-injection-safe visualization;
+- `can()`/`cannot()` that never throw, even when a conditional `to` function does.
 
 ![matter state machine](examples/matter.png)
 
-<br>
-
-### NOTE for existing users
-
-> **VERSION 3.0** Is a significant rewrite from earlier versions.
-  Existing 2.x users should be sure to read the [Upgrade Guide](docs/upgrading-from-v2.md).
-
-<br>
-
 # Installation
 
-In a browser:
+```shell
+npm install --save @ihelpee/javascript-state-machine
+```
+
+Browser (UMD, global `StateMachine`):
 
 ```html
-  <script src='state-machine.js'></script>
-```
-
-> after downloading the [source](dist/state-machine.js) or the [minified version](dist/state-machine.min.js)
-
-Using npm:
-
-```shell
-  npm install --save-dev javascript-state-machine
-```
-
-In Node.js:
-
-```javascript
-  var StateMachine = require('javascript-state-machine');
+<script src='node_modules/@ihelpee/javascript-state-machine/dist/umd/index.js'></script>
 ```
 
 # Usage
 
-A state machine can be constructed using:
+## Quick start (dynamic API)
 
 ```javascript
-  var fsm = new StateMachine({
-    init: 'solid',
-    transitions: [
-      { name: 'melt',     from: 'solid',  to: 'liquid' },
-      { name: 'freeze',   from: 'liquid', to: 'solid'  },
-      { name: 'vaporize', from: 'liquid', to: 'gas'    },
-      { name: 'condense', from: 'gas',    to: 'liquid' }
-    ],
-    methods: {
-      onMelt:     function() { console.log('I melted')    },
-      onFreeze:   function() { console.log('I froze')     },
-      onVaporize: function() { console.log('I vaporized') },
-      onCondense: function() { console.log('I condensed') }
-    }
-  });
+const StateMachine = require('@ihelpee/javascript-state-machine');
+
+const fsm = new StateMachine({
+  init: 'solid',
+  transitions: [
+    { name: 'melt',     from: 'solid',  to: 'liquid' },
+    { name: 'freeze',   from: 'liquid', to: 'solid'  },
+    { name: 'vaporize', from: 'liquid', to: 'gas'    },
+    { name: 'condense', from: 'gas',    to: 'liquid' }
+  ],
+  methods: {
+    onMelt:     function() { console.log('I melted')    },
+    onFreeze:   function() { console.log('I froze')     },
+    onVaporize: function() { console.log('I vaporized') },
+    onCondense: function() { console.log('I condensed') }
+  }
+});
 ```
 
 ... which creates an object with a current state property:
@@ -71,48 +65,61 @@ A state machine can be constructed using:
   * `fsm.vaporize()`
   * `fsm.condense()`
 
-... observer methods called automatically during the lifecycle of a transition:
-
-  * `onMelt()`
-  * `onFreeze()`
-  * `onVaporize()`
-  * `onCondense()`
-
 ... along with the following helper methods:
 
   * `fsm.is(s)`            - return true if state `s` is the current state
-  * `fsm.can(t)`           - return true if transition `t` can occur from the current state
-  * `fsm.cannot(t)`        - return true if transition `t` cannot occur from the current state
-  * `fsm.transitions()`    - return list of transitions that are allowed from the current state
-  * `fsm.allTransitions()` - return list of all possible transitions
-  * `fsm.allStates()`      - return list of all possible states
+  * `fsm.can(t, ...args)`  - return true if transition `t` can occur from the current state
+  * `fsm.cannot(t, ...)`   - the opposite of `can`
+  * `fsm.transitions()`    - list of transitions allowed from the current state
+  * `fsm.allTransitions()` - list of all possible transitions
+  * `fsm.allStates()`      - list of all possible states
 
-# Terminology
+## Typed usage (`defineMachine`)
 
-A state machine consists of a set of [**States**](docs/states-and-transitions.md)
+In TypeScript, prefer `defineMachine`: transition methods and the state union
+are inferred from the `transitions` array (declare it `as const` for the strict
+behavior), and unknown transition names become compile errors:
 
-  * solid
-  * liquid
-  * gas
+```typescript
+import { defineMachine } from '@ihelpee/javascript-state-machine';
 
-A state machine changes state by using [**Transitions**](docs/states-and-transitions.md)
+const fsm = defineMachine({
+  init: 'solid',
+  transitions: [
+    { name: 'melt',   from: 'solid',  to: 'liquid' },
+    { name: 'freeze', from: 'liquid', to: 'solid'  },
+  ] as const,
+});
 
-  * melt
-  * freeze
-  * vaporize
-  * condense
+fsm.state;      // 'solid' | 'liquid' | 'none'
+fsm.melt();     // typed
+fsm.freeze();   // typed
+fsm.condense(); // compile error: unknown transition
+```
 
-A state machine can perform actions during a transition by observing [**Lifecycle Events**](docs/lifecycle-events.md)
+## `fire()` return contract
 
-  * onBeforeMelt
-  * onAfterMelt
-  * onLeaveSolid
-  * onEnterLiquid
-  * ...
+`fsm.someTransition()` returns:
 
-A state machine can also have arbitrary [**Data and Methods**](docs/data-and-methods.md).
+- `true` when the transition completed synchronously;
+- `false` when a lifecycle observer halted it by returning `false`;
+- a `Promise<boolean>` settling with the same values when any observer in the
+  lifecycle is asynchronous.
 
-Multiple instances of a state machine can be created using a [**State Machine Factory**](docs/state-machine-factory.md).
+Invalid transitions and concurrent transitions throw through
+`onInvalidTransition` / `onPendingTransition`, exactly as in upstream v3.
+
+## `can()` / `cannot()`
+
+`can()` is a query and never throws. For conditional transitions (`to` as a
+function) the function is evaluated during the query; if it throws (for example
+because it requires arguments), `can()` reports `false` instead of propagating
+the error. Pass the arguments you would pass to the transition when the
+destination depends on them:
+
+```javascript
+fsm.can('step', 5); // evaluates to(n) with n = 5
+```
 
 # Documentation
 
@@ -128,21 +135,36 @@ Read more about
   * [Visualization](docs/visualization.md)
   * [State Machine Factory](docs/state-machine-factory.md)
   * [Upgrading from 2.x](docs/upgrading-from-v2.md)
- 
+
+> Note: `StateMachine.apply(obj, options)` **returns a new state machine
+> instance** and does not mutate `obj`. This differs from the upstream 2.x
+> `apply`, which attached the FSM onto the given object.
+
+# Development
+
+```shell
+npm install
+npm test            # unit tests (jest)
+npm run test:types  # compile-time API checks (defineMachine inference)
+npm run test:consumer  # pack + install + type-check + smoke (CJS & ESM)
+npm run lint
+npm run build       # umd + cjs + es + d.ts
+```
+
+Versioning: `src/version.ts` is the single source of truth. `package.json` must
+match it; the `version` test enforces this and the release workflow publishes
+only when a `v*` tag matches `package.json`.
+
 # Contributing
 
 You can [Contribute](docs/contributing.md) to this project with issues or pull requests.
 
-# Release Notes
-
-See [RELEASE NOTES](RELEASE_NOTES.md) file.
-
 # License
 
-See [MIT LICENSE](https://github.com/jakesgordon/javascript-state-machine/blob/master/LICENSE) file.
+See [MIT LICENSE](https://github.com/ihelpee/javascript-state-machine/blob/main/LICENSE) file.
 
 # Contact
 
-If you have any ideas, feedback, requests or bug reports, you can reach me at
-[jake@codeincomplete.com](mailto:jake@codeincomplete.com), or via
-my website: [Code inComplete](http://codeincomplete.com/)
+Maintained by the iHelpee team ([a@ihelpee.com](mailto:a@ihelpee.com)).
+Original library by [Jake Gordon](http://codeincomplete.com/)
+([jake@codeincomplete.com](mailto:jake@codeincomplete.com)).

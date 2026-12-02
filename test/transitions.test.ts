@@ -123,7 +123,7 @@ test('transitions with multiple from states', () => {
 
 test("transitions that dont change state, dont trigger enter/leave lifecycle events", () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     transitions: [
@@ -163,7 +163,7 @@ test("transitions that dont change state, dont trigger enter/leave lifecycle eve
 
 test("transitions that dont change state, can be configured to trigger enter/leave lifecycle events", () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     observeUnchangedState: true,
@@ -227,17 +227,17 @@ test("transition methods with dash or underscore are camelized", () => {
 
 test('conditional transitions',  () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'A',
     transitions: [
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       { name: 'step', from: '*', to: function(n) { return this.skip(n); } },
     ],
     methods: {
       skip: function(amount) {
-        // @ts-ignore
+        // @ts-expect-error transition name is generated/dynamic
         const code = this.state.charCodeAt(0);
         return String.fromCharCode(code + (amount || 1));
       },
@@ -304,24 +304,24 @@ test('conditional transitions',  () => {
 
 test('async conditional transitions',  async () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'A',
     transitions: [
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       {
         name: 'step',
         from: '*',
         to: async function(n) {
-          // @ts-ignore
+          // @ts-expect-error transition name is generated/dynamic
           return await this.skip(n);
         }
       },
     ],
     methods: {
       skip: function(amount) {
-        // @ts-ignore
+        // @ts-expect-error transition name is generated/dynamic
         const code = this.state.charCodeAt(0);
         return String.fromCharCode(code + (amount || 1));
       },

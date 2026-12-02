@@ -1,4 +1,4 @@
-import {State, Transition} from "../../core.types";
+import {State} from "../../core.types";
 
 export type Options = {
   name?: string;
@@ -10,10 +10,12 @@ export type DotConfig = {
   name?: string;
   rankdir?: string;
   states?: State[];
-  // transitions?: {
-  //   from: State,
-  //   to?: State,
-  //   [key: string]: any;
-  // };
-  transitions?: any[];
+  // edges keep the raw transition shape: from/to plus arbitrary dot attributes
+  transitions?: DotEdge[];
+};
+
+export type DotEdge = {
+  from: State;
+  to?: State | ((...args: any[]) => State | undefined);
+  [key: string]: any;
 };

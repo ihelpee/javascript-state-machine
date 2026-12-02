@@ -1,7 +1,8 @@
 import mixin from "../../util/mixin";
 import Config from "../../config";
 import {State, Transition} from "../../core.types";
-import {DotConfig, Options} from "./visualize.types";
+import {DotConfig, DotEdge, Options} from "./visualize.types";
+import JSM from "../../jsm";
 
 /**
  * pad adds a space before and after the input
@@ -14,12 +15,16 @@ function pad(name: string): string {
 
 /**
  * fetchConfig retrieves the config of the state machine
- * @param fsm
+ * @param fsm a state machine instance, or a state machine class/ factory
  * @returns {Config} the configuration
  */
-function fetchConfig(fsm) {
+function fetchConfig(fsm: any): Config {
   return (typeof fsm === 'function') ? fsm.prototype._fsm.config
     : fsm._fsm.config
+}
+
+interface GenericMachine {
+  prototype: { _fsm: JSM };
 }
 
 /**
@@ -49,7 +54,15 @@ function getStates(config: Config, options: Options): State[] {
   return states;
 }
 
-function getTransition(name, from, to, dot, config, options, output) {
+function getTransition(
+  name: string,
+  from: State | State[] | undefined,
+  to: State | undefined,
+  dot: Transition['dot'],
+  config: Config,
+  options: Options,
+  output: DotEdge[],
+): DotEdge[] {
   const wildcard = config.defaults.wildcard
 
   if (Array.isArray(from)) {
@@ -70,9 +83,9 @@ function getTransition(name, from, to, dot, config, options, output) {
   return output;
 }
 
-function getTransitions(config: Config, options: Options) {
+function getTransitions(config: Config, options: Options): DotEdge[] {
   const { init, options: configOptions } = config;
-  let output = [];
+  let output: DotEdge[] = [];
   let transitions: Transition[] = [];
 
   if ("transitions" in configOptions && configOptions.transitions && Array.isArray(configOptions.transitions)) {
@@ -80,15 +93,15 @@ function getTransitions(config: Config, options: Options) {
   }
 
   if (options.init && init.active) {
-    output = getTransition(init.name, init.from, init.to, init.dot, config, options, output);
+    output = getTransition(init.name, init.from, init.to as State | undefined, init.dot, config, options, output);
   }
   transitions.forEach((transition) => {
-    output = getTransition(transition.name, transition.from, transition.to, transition.dot, config, options, output);
+    output = getTransition(transition.name, transition.from, transition.to as State | undefined, transition.dot, config, options, output);
   });
   return output;
 }
 
-export default function dotcfg(fsm, options?: Options): DotConfig {
+export default function dotcfg(fsm: JSM | GenericMachine, options?: Options): DotConfig {
 
   options = options || {}
 

@@ -262,12 +262,12 @@ test('dotcfg for fsm - conditional transition is not displayed', () => {
   const fsm = new StateMachine({
     init: 'A',
     transitions: [
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       { name: 'step', from: '*', to: function(n) { return this.skip(n) } },
     ],
     methods: {
       skip: function(amount) {
-        // @ts-ignore
+        // @ts-expect-error transition name is generated/dynamic
         const code = this.state.charCodeAt(0);
         return String.fromCharCode(code + (amount || 1));
       }
