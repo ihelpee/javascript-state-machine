@@ -45,5 +45,6 @@ EJS
 node consumer.mjs
 
 rm -rf out-cjs consumer.mjs node_modules package-lock.json
+git -C "$ROOT" checkout -- "$PROJECT/package.json" 2>/dev/null || true
 rm -rf "$CACHE_DIR" "$ROOT/.pack-cache"
 echo "==> consumer check PASSED"
