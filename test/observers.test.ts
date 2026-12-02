@@ -7,7 +7,7 @@ import LifecycleLogger from './helpers/lifecycle_logger'
 
 test('lifecycle events can be observed by external observer methods', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
    transitions: [
@@ -45,7 +45,7 @@ test('lifecycle events can be observed by external observer methods', () => {
 
 test('lifecycle events can be observed by external observer classes', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     transitions: [
@@ -85,9 +85,9 @@ test('lifecycle events can be observed by external observer classes', () => {
 
 test('lifecycle events can be observed by multiple observers', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger1 = new LifecycleLogger();
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger2 = new LifecycleLogger();
   const fsm = new StateMachine({
     transitions: [

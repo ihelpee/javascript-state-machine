@@ -50,7 +50,7 @@ test('an empty plugin function with configuration', () => {
   };
 
   const fsm = new StateMachine({
-    // @ts-ignore
+    // @ts-expect-error transition name is generated/dynamic
     plugins: [ new plugin(42) ]
   });
 
@@ -104,7 +104,7 @@ test('plugin lifecycle hook', () => {
   const plugin = {
 
     init: function(instance) {
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       instance.logger = new LifecycleLogger();
     },
 

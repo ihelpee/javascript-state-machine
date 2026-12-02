@@ -24,7 +24,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run lint
+      - run: npm run test:types
       - run: npm run build
+      - run: npm run test:consumer
       - name: Check tag matches package.json version
         run: |
           TAG="${GITHUB_REF_NAME#v}"

@@ -97,7 +97,7 @@ test('fire transition while existing transition is still in process raises an ex
       { name: 'other', from: '*',    to: 'X' }
     ],
     methods: {
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeStep:  function() { this.other();                 },
       onBeforeOther: function() { throw new Error('should never happen') },
       onEnterX:      function() { throw new Error('should never happen') }
@@ -134,7 +134,7 @@ test('pending transition handler can be customized', () => {
       { name: 'other', from: '*',    to: 'X' }
     ],
     methods: {
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeStep:        function() { error = this.other(); return false },
       onPendingTransition: function() { return 'custom error' },
       onBeforeOther:       function() { throw new Error('should never happen') },

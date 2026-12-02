@@ -7,7 +7,7 @@ import LifecycleLogger from './helpers/lifecycle_logger'
 
 test('lifecycle events occur in correct order', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     transitions: [
@@ -49,7 +49,7 @@ test('lifecycle events occur in correct order', () => {
 
 test('lifecycle events occur in correct order - for same state transition', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     transitions: [
@@ -87,7 +87,7 @@ test('lifecycle events occur in correct order - for same state transition', () =
 
 test('lifecycle events using shortcut names', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'solid',
@@ -130,7 +130,7 @@ test('lifecycle events using shortcut names', () => {
 
 test('lifecycle events with dash or underscore are camelized', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'has-dash',
@@ -226,7 +226,7 @@ test('lifecycle events with dash or underscore are camelized', () => {
 
 test('lifecycle event names that are all uppercase are camelized', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'FIRST',
@@ -275,7 +275,7 @@ test('lifecycle event names that are all uppercase are camelized', () => {
 
 test('lifecycle events receive arbitrary transition arguments', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     transitions: [
@@ -346,32 +346,32 @@ test('lifecycle events are cancelable', () => {
     data: function(cancel) {
       return {
         cancel: cancel,
-        // @ts-ignore
+        // @ts-expect-error transition name is generated/dynamic
         logger: new LifecycleLogger(),
       }
     },
     methods: {
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeTransition: function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeStep:       function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onEnterState:       function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onEnterNone:        function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onEnterComplete:    function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onTransition:       function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveState:       function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveNone:        function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveComplete:    function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onAfterTransition:  function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onAfterStep:        function(lifecycle) { this.logger(lifecycle); return lifecycle.event !== this.cancel }
     },
   });
@@ -492,24 +492,24 @@ test('lifecycle events are cancelable', () => {
 
 
 test('lifecycle events can be deferred using a promise', async () => {
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const start = Date.now();
-  const pause = function(ms) { return new Promise(function(resolve, reject) { setTimeout(function() { resolve('resolved') }, ms); }); };
+  const pause = function(ms) { return new Promise(function(resolve) { setTimeout(function() { resolve('resolved') }, ms); }); };
   const fsm = new StateMachine({
     transitions: [
       { name: 'step', from: 'none', to: 'complete' }
     ],
     methods: {
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeTransition: function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
       onBeforeStep:       function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
       onEnterState:       function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
       onEnterNone:        function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
       onEnterComplete:    function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onTransition:       function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveState:       function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
       onLeaveNone:        function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
       onLeaveComplete:    function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100); },
@@ -541,11 +541,11 @@ test('lifecycle events can be deferred using a promise', async () => {
 });
 
 test('lifecycle events can be cancelled using a promise', async () => {
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const start = Date.now();
   const pause = function(ms) {
-    return new Promise(function(resolve, reject) {
+    return new Promise(function(resolve) {
       setTimeout(function() { resolve('resolved') }, ms);
     });
   };
@@ -559,15 +559,15 @@ test('lifecycle events can be cancelled using a promise', async () => {
       { name: 'step', from: 'none', to: 'complete' }
     ],
     methods: {
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeTransition: function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100);  },
       onBeforeStep:       function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100);  },
       onEnterState:       function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100);  },
       onEnterNone:        function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100);  },
       onEnterComplete:    function(lifecycle, a, b) { logger(lifecycle, a, b); return pause(100);  },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onTransition:       function(lifecycle, a, b) { logger(lifecycle, a, b); return cancel(100); },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveState:       function(lifecycle, a, b) { logger(lifecycle, a, b); },
       onLeaveNone:        function(lifecycle, a, b) { logger(lifecycle, a, b); },
       onLeaveComplete:    function(lifecycle, a, b) { logger(lifecycle, a, b); },
@@ -606,8 +606,8 @@ test('transition cannot fire while lifecycle event is in progress', () => {
     ],
     methods: {
 
-      onBeforeStep: function(lifecycle) {
-        // @ts-ignore
+      onBeforeStep: function() {
+        // @ts-expect-error transition name is generated/dynamic
         expect(this.can('other')).toBe(false);
         try {
           fsm.other();
@@ -620,8 +620,8 @@ test('transition cannot fire while lifecycle event is in progress', () => {
         }
       },
 
-      onAfterStep: function(lifecycle) {
-        // @ts-ignore
+      onAfterStep: function() {
+        // @ts-expect-error transition name is generated/dynamic
         expect(this.can('other')).toBe(false);
         try {
           fsm.other();
@@ -634,15 +634,15 @@ test('transition cannot fire while lifecycle event is in progress', () => {
         }
       },
 
-      onBeforeOther: function(lifecycle) { throw new Error('should never happen'); },
-      onAfterOther:  function(lifecycle) { throw new Error('should never happen'); },
-      // @ts-ignore
-      onLeaveA:      function(lifecycle) { expect(this.can('other')).toBe(false);    },
-      // @ts-ignore
-      onEnterB:      function(lifecycle) { expect(this.can('other')).toBe(false);    },
-      onLeaveB:      function(lifecycle) { throw new Error('should never happen'); },
-      onEnterX:      function(lifecycle) { throw new Error('should never happen'); },
-      onLeaveX:      function(lifecycle) { throw new Error('should never happen'); }
+      onBeforeOther: function() { throw new Error('should never happen'); },
+      onAfterOther:  function() { throw new Error('should never happen'); },
+      // @ts-expect-error transition name is generated/dynamic
+      onLeaveA:      function() { expect(this.can('other')).toBe(false);    },
+      // @ts-expect-error transition name is generated/dynamic
+      onEnterB:      function() { expect(this.can('other')).toBe(false);    },
+      onLeaveB:      function() { throw new Error('should never happen'); },
+      onEnterX:      function() { throw new Error('should never happen'); },
+      onLeaveX:      function() { throw new Error('should never happen'); }
 
     }
   });
@@ -667,10 +667,10 @@ test('transition cannot fire while asynchronous lifecycle event is in progress',
     ],
     methods: {
 
-      onBeforeStep: function(lifecycle) {
-        return new Promise((resolve, reject) => {
+      onBeforeStep: function() {
+        return new Promise((resolve) => {
           setTimeout(() => {
-            // @ts-ignore
+            // @ts-expect-error transition name is generated/dynamic
             expect(this.can('other')).toBe(false);
             try {
               fsm.other();
@@ -681,16 +681,16 @@ test('transition cannot fire while asynchronous lifecycle event is in progress',
               expect(e.to).toBe('X');
               expect(e.current).toBe('A');
             }
-            // @ts-ignore
+            // @ts-expect-error transition name is generated/dynamic
             resolve();
           }, 200);
         });
       },
 
-      onAfterStep: function(lifecycle) {
-        return new Promise((resolve, reject) => {
+      onAfterStep: function() {
+        return new Promise((resolve) => {
           setTimeout(() => {
-            // @ts-ignore
+            // @ts-expect-error transition name is generated/dynamic
             expect(this.can('other')).toBe(false);
             try {
               fsm.other();
@@ -701,22 +701,22 @@ test('transition cannot fire while asynchronous lifecycle event is in progress',
               expect(e.to).toBe('X');
               expect(e.current).toBe('B');
             }
-            // @ts-ignore
+            // @ts-expect-error transition name is generated/dynamic
             resolve();
             setTimeout(done, 0); // HACK - let lifecycle finish before calling done()
           }, 200);
         });
       },
 
-      onBeforeOther: function(lifecycle) { throw new Error('should never happen'); },
-      onAfterOther:  function(lifecycle) { throw new Error('should never happen'); },
-      // @ts-ignore
-      onLeaveA:      function(lifecycle) { expect(this.can('other')).toBe(false);    },
-      // @ts-ignore
-      onEnterB:      function(lifecycle) { expect(this.can('other')).toBe(false);    },
-      onLeaveB:      function(lifecycle) { throw new Error('should never happen'); },
-      onEnterX:      function(lifecycle) { throw new Error('should never happen'); },
-      onLeaveX:      function(lifecycle) { throw new Error('should never happen'); }
+      onBeforeOther: function() { throw new Error('should never happen'); },
+      onAfterOther:  function() { throw new Error('should never happen'); },
+      // @ts-expect-error transition name is generated/dynamic
+      onLeaveA:      function() { expect(this.can('other')).toBe(false);    },
+      // @ts-expect-error transition name is generated/dynamic
+      onEnterB:      function() { expect(this.can('other')).toBe(false);    },
+      onLeaveB:      function() { throw new Error('should never happen'); },
+      onEnterX:      function() { throw new Error('should never happen'); },
+      onLeaveX:      function() { throw new Error('should never happen'); }
 
     }
   });
@@ -736,7 +736,7 @@ test('transition cannot fire while asynchronous lifecycle event is in progress',
 
 test('lifecycle events for transitions with multiple :from or :to states', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: 'hungry',
@@ -824,40 +824,40 @@ test('lifecycle events for factory generated state machines', () => {
     data: function(name) {
       return {
         name:   name,
-        // @ts-ignore
+        // @ts-expect-error transition name is generated/dynamic
         logger: new LifecycleLogger()
       }
     },
     methods: {
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeTransition: function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeStepA:      function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onBeforeStepB:      function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveState:       function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveNone:        function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveA:           function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onLeaveB:           function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onTransition:       function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onEnterState:       function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onEnterNone:        function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onEnterA:           function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onEnterB:           function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onAfterTransition:  function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onAfterStepA:       function(lifecycle) { this.logger(lifecycle) },
-      // @ts-ignore
+      // @ts-expect-error transition name is generated/dynamic
       onAfterStepB:       function(lifecycle) { this.logger(lifecycle) }
     }
   });
@@ -905,7 +905,7 @@ test('lifecycle events for factory generated state machines', () => {
 
 test('lifecycle events for custom init transition', () => {
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   const logger = new LifecycleLogger();
   const fsm = new StateMachine({
     init: { name: 'boot', from: 'booting', to: 'complete' },

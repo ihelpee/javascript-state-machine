@@ -1,9 +1,12 @@
 //basics.test.ts
 /// <reference types="jest" />
 import StateMachine from '../src/app/app';
+import { VERSION } from '../src/version';
+import pkg from '../package.json';
 
-test('version', () => {
-  expect(StateMachine.version).toBe('3.0.1');
+test('version matches package.json (single source of truth)', () => {
+  expect(VERSION).toBe(pkg.version);
+  expect(StateMachine.version).toBe(pkg.version);
 });
 
 test('state machine', () => {
@@ -33,7 +36,7 @@ test('state machine - applied to existing object', () => {
 
   let obj = { name: 'alarm' }
 
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   obj = StateMachine.apply(obj, {
     init: 'green',
     transitions: [
@@ -45,22 +48,22 @@ test('state machine - applied to existing object', () => {
   });
 
   expect(obj.name).toBe('alarm');
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   expect(obj.state).toBe('green');
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   obj.warn(); expect(obj.state).toBe('yellow');
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   obj.panic(); expect(obj.state).toBe('red');
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   obj.calm(); expect(obj.state).toBe('yellow');
-  // @ts-ignore
+  // @ts-expect-error transition name is generated/dynamic
   obj.clear(); expect(obj.state).toBe('green');
 });
 
 test('state machine factory - applied to existing class', () => {
 
   function Alarm(name) {
-    // @ts-ignore
+    // @ts-expect-error transition name is generated/dynamic
     this.name = name
   }
 

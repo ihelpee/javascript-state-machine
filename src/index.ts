@@ -1,20 +1,17 @@
-import StateMachine from "./app/app";
+import StateMachine from './app/app';
 import plugins from './plugins';
 import * as plugin from './plugin';
 import * as util from './util';
-// import history from './plugin/history';
-// import visualize from './plugin/visualize';
+import { VERSION } from './version';
+
 export * from './config/config.types';
-// export * from './plugin';
 export * from './app/app.types';
 export * from './jsm.types';
 export * from './plugin.type';
 export * from './core.types';
-// export * from './util';
-// export * from './app';
-module.exports = {
-  StateMachine,
-  util,
-  plugin,
-  plugins,
-}
+export * from './version';
+export { defineMachine } from './define';
+export type { DefinedMachine } from './define';
+
+export { StateMachine, plugins, plugin, util, VERSION };
+export default StateMachine;

@@ -10,6 +10,12 @@ import {
 } from "./config.types";
 import {State, Transition} from "../core.types";
 
+// minimal shape of a state machine class, as needed by Config
+interface StateMachineCtor {
+  defaults: DefaultConfig;
+  plugin?: any;
+}
+
 // names used by the state machine instance itself or inherited from Object.prototype
 const RESERVED_NAMES: string[] = [
   '_fsm', 'state', 'is', 'can', 'cannot', 'observe', 'transitions',
@@ -29,7 +35,7 @@ class Config {
   public methods: Methods;
   public plugins: any;
 
-  constructor(options: Options | undefined | any, StateMachine) {
+  constructor(options: Options | undefined | any, StateMachine: StateMachineCtor) {
     // console.log(options);
     const options_ = options || {};
 
@@ -84,7 +90,7 @@ class Config {
    * @param {string} name the transition name
    * @private
    */
-  private addTransition(name) {
+  private addTransition(name: string) {
     // transition names become instance methods; these would overwrite internal
     // members or Object.prototype members, so refuse them up front
     if (RESERVED_NAMES.indexOf(camelize(name)) >= 0)
@@ -101,7 +107,7 @@ class Config {
    * @param name
    * @private
    */
-  public addTransitionLifecycleNames(name) {
+  public addTransitionLifecycleNames(name: string) {
     this.lifecycle.onBefore[name] = camelize.prepended('onBefore', name);
     this.lifecycle.onAfter[name]  = camelize.prepended('onAfter',  name);
     this.lifecycle.on[name]       = camelize.prepended('on',       name);
@@ -161,7 +167,7 @@ class Config {
     }
   }
 
-  private configureData(data): (() => any) {
+  private configureData(data: any): (() => any) {
     // console.log(data);
     if (typeof data === 'function')
       return data;
@@ -180,13 +186,13 @@ class Config {
     return methods || {};
   }
 
-  private configurePlugins(plugins, builtin) {
+  private configurePlugins(plugins: any, _builtin?: any) {
     let plugins_ = plugins || [];
 
-    plugins_ = plugins_.map((plugin) => {
+    plugins_ = plugins_.map((plugin: any) => {
       let plugin_ = plugin;
       if (typeof plugin_ === 'function')
-        plugin_ = plugin()
+        plugin_ = (plugin as () => any)()
       if (plugin_.configure)
         plugin_.configure(this);
       return plugin_;

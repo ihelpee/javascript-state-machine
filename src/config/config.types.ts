@@ -51,6 +51,7 @@ export interface LifeCycle {
   },
   on: {
     transition: 'onTransition',
+    [name: string]: string, // 'on[transitionName]' or 'on[stateName]'
   },
 }
 

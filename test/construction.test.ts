@@ -86,7 +86,7 @@ test('singleton construction - with custom data and methods', () => {
     },
     methods: {
       talk: function() {
-        // @ts-ignore
+        // @ts-expect-error transition name is generated/dynamic
         return this.state + ' - ' + this.value
       }
     }
