@@ -2,6 +2,21 @@
   "schema": 1,
   "contracts": [
     {
+      "file": ".prumo/contract/module-intents.contract.ts",
+      "sha256": "b0705a662f7dd3ddeef32e9be9cb8d414834db274c61b0655dd45e8592332ab1",
+      "approvedBy": "alexgotardi",
+      "frozenOn": "2026-12-02",
+      "rules": [
+        "R-app-002",
+        "R-config-002",
+        "R-plugins-002",
+        "R-util-001"
+      ],
+      "signed": false,
+      "verified": false,
+      "approvalSource": "unverified"
+    },
+    {
       "file": ".prumo/contract/oracle-no-src.contract.ts",
       "sha256": "15f9fab073737e22eb73838771003cd6e8cfd355305cbceb387f486a566c1250",
       "approvedBy": "alexgotardi",
