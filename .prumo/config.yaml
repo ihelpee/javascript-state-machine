@@ -1,0 +1,60 @@
+layout:
+  src:
+    - src
+  oracle:
+    - .prumo/oracle
+  contract:
+    - .prumo/contract
+  invariants:
+    - .prumo/invariants
+  intent:
+    - .prumo/intent
+  waivers:
+    - .prumo/waivers
+testFilePatterns:
+  - .prumo/oracle/**/*.ts
+  - "**/*.spec.ts"
+ledgerFile: .prumo/ledger.json
+testCommand: npm test
+typecheckCommand: npx tsc
+plugins:
+  - kind: module
+    package: "@ihelpee-ai/prumo-community-engine-typescript"
+    invoke: true
+locale: pt-BR
+oii:
+  criteria:
+    - isolation
+    - provenance
+    - mutation
+budget:
+  enabled: true
+  minOii: 1
+mutation:
+  enabled: true
+  inconclusiveSeverity: error
+gate:
+  skippedCheckSeverity: error
+  skippedPluginSeverity: error
+pipeline:
+  levels:
+    budget: error
+    context-integrity: error
+    contract-frozen: error
+    harness-policy: error
+    intent-schema: error
+    invariants: error
+    lifecycle-files-vs-intent: error
+    mutation: error
+    oracle-isolation: error
+    provenance: error
+    seal-decision: error
+    test-redundancy: error
+    trace: error
+    typecheck: error
+    work-triage: error
+agent:
+  writeGuards:
+    requireGapConsultation: true
+    requireIntentCoverage: true
+failOnWarn: true

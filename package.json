@@ -58,6 +58,8 @@
     "test:types": "tsc -p test/types/tsconfig.json"
   },
   "devDependencies": {
+    "@ihelpee-ai/prumo": "rc",
+    "@ihelpee-ai/prumo-community-engine-typescript": "rc",
     "@rollup/plugin-commonjs": "^28.0.9",
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^15.3.1",
