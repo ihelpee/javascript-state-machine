@@ -4,7 +4,7 @@
   "homepage": "https://github.com/ihelpee/javascript-state-machine",
   "repository": {
     "type": "git",
-    "url": "git://github.com/ihelpee/javascript-state-machine.git"
+    "url": "https://github.com/ihelpee/javascript-state-machine.git"
   },
   "keywords": [
     "finite state machine",
@@ -79,5 +79,8 @@
     "glob": "^14.0.7",
     "minimatch": "^11.0.10",
     "tar": "^8.0.0"
+  },
+  "bugs": {
+    "url": "https://github.com/ihelpee/javascript-state-machine/issues"
   }
 }

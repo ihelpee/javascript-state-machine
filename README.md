@@ -1,84 +1,51 @@
-# Javascript State Machine (@ihelpee fork)
+# @ihelpee/javascript-state-machine
+
+A finite state machine library for JavaScript and TypeScript.
+
+Define states, define transitions, get a machine. The library is tiny
+(~6 kB minified), has zero runtime dependencies, works in Node and browsers,
+and ships with full TypeScript types included.
 
 [![NPM version](https://badge.fury.io/js/@ihelpee%2Fjavascript-state-machine.svg)](https://www.npmjs.com/package/@ihelpee/javascript-state-machine)
 [![CI](https://github.com/ihelpee/javascript-state-machine/actions/workflows/ci.yml/badge.svg)](https://github.com/ihelpee/javascript-state-machine/actions/workflows/ci.yml)
-
-A library for finite state machines, rewritten in TypeScript. This fork of
-[jakesgordon/javascript-state-machine](https://github.com/jakesgordon/javascript-state-machine)
-keeps the v3 API and adds:
-
-- **TypeScript-first**: strict types, and a `defineMachine` helper that infers
-  transition methods and state unions from your config;
-- **Triple build**: ESM (`import`), CJS (`require`) and UMD (`<script>`) with
-  generated `.d.ts` — validated on every commit by a consumer test that packs,
-  installs and type-checks the library from the outside;
-- **Hardening**: prototype-pollution-safe maps, reserved-name rejection, capped
-  history, DOT-injection-safe visualization;
-- `can()`/`cannot()` that never throw, even when a conditional `to` function does.
-
-![matter state machine](examples/matter.png)
-
-# Installation
+[![npm downloads](https://img.shields.io/npm/dm/@ihelpee/javascript-state-machine.svg)](https://www.npmjs.com/package/@ihelpee/javascript-state-machine)
 
 ```shell
-npm install --save @ihelpee/javascript-state-machine
+npm install @ihelpee/javascript-state-machine
 ```
 
-Browser (UMD, global `StateMachine`):
+## Why
 
-```html
-<script src='node_modules/@ihelpee/javascript-state-machine/dist/umd/index.js'></script>
-```
-
-# Usage
-
-## Quick start (dynamic API)
+Most state machine libraries ask you to learn a diagram DSL, a build step or a
+framework. This one asks for a list of transitions:
 
 ```javascript
-const StateMachine = require('@ihelpee/javascript-state-machine');
+import StateMachine from '@ihelpee/javascript-state-machine';
 
 const fsm = new StateMachine({
-  init: 'solid',
+  init: 'green',
   transitions: [
-    { name: 'melt',     from: 'solid',  to: 'liquid' },
-    { name: 'freeze',   from: 'liquid', to: 'solid'  },
-    { name: 'vaporize', from: 'liquid', to: 'gas'    },
-    { name: 'condense', from: 'gas',    to: 'liquid' }
+    { name: 'warn',  from: 'green',  to: 'yellow' },
+    { name: 'panic', from: 'yellow', to: 'red'    },
+    { name: 'calm',  from: 'red',    to: 'yellow' },
+    { name: 'clear', from: 'yellow', to: 'green'  },
   ],
-  methods: {
-    onMelt:     function() { console.log('I melted')    },
-    onFreeze:   function() { console.log('I froze')     },
-    onVaporize: function() { console.log('I vaporized') },
-    onCondense: function() { console.log('I condensed') }
-  }
 });
+
+fsm.warn();          // green → yellow
+fsm.state;           // 'yellow'
+fsm.can('panic');    // true
+fsm.cannot('warn');  // true
+fsm.transitions();   // ['panic']
 ```
 
-... which creates an object with a current state property:
+Every transition becomes a method on the machine. That is the whole API —
+everything else is optional.
 
-  * `fsm.state`
+## Typed machines (TypeScript)
 
-... methods to transition to a different state:
-
-  * `fsm.melt()`
-  * `fsm.freeze()`
-  * `fsm.vaporize()`
-  * `fsm.condense()`
-
-... along with the following helper methods:
-
-  * `fsm.is(s)`            - return true if state `s` is the current state
-  * `fsm.can(t, ...args)`  - return true if transition `t` can occur from the current state
-  * `fsm.cannot(t, ...)`   - the opposite of `can`
-  * `fsm.transitions()`    - list of transitions allowed from the current state
-  * `fsm.allTransitions()` - list of all possible transitions
-  * `fsm.allStates()`      - list of all possible states
-
-## Typed usage (`defineMachine`)
-
-In TypeScript, prefer `defineMachine`: transition methods and the state union
-are inferred from the `transitions` array (declare it `as const` for the strict
-behavior), and unknown transition names become compile errors:
+`defineMachine` infers transition methods and the state union from your config.
+With `as const`, unknown transitions and invalid states are compile errors:
 
 ```typescript
 import { defineMachine } from '@ihelpee/javascript-state-machine';
@@ -91,80 +58,115 @@ const fsm = defineMachine({
   ] as const,
 });
 
-fsm.state;      // 'solid' | 'liquid' | 'none'
-fsm.melt();     // typed
-fsm.freeze();   // typed
-fsm.condense(); // compile error: unknown transition
+fsm.melt();          // ok — inferred from the config
+fsm.freeze();        // ok
+fsm.condense();      // compile error: no such transition
+fsm.state;           // 'solid' | 'liquid' | 'none'
 ```
 
-## `fire()` return contract
+## Lifecycle events
 
-`fsm.someTransition()` returns:
-
-- `true` when the transition completed synchronously;
-- `false` when a lifecycle observer halted it by returning `false`;
-- a `Promise<boolean>` settling with the same values when any observer in the
-  lifecycle is asynchronous.
-
-Invalid transitions and concurrent transitions throw through
-`onInvalidTransition` / `onPendingTransition`, exactly as in upstream v3.
-
-## `can()` / `cannot()`
-
-`can()` is a query and never throws. For conditional transitions (`to` as a
-function) the function is evaluated during the query; if it throws (for example
-because it requires arguments), `can()` reports `false` instead of propagating
-the error. Pass the arguments you would pass to the transition when the
-destination depends on them:
+Observe what happens before, during and after each transition — per transition,
+per state, or globally. Returning `false` cancels the transition; returning a
+promise makes it asynchronous.
 
 ```javascript
-fsm.can('step', 5); // evaluates to(n) with n = 5
+const fsm = new StateMachine({
+  init: 'locked',
+  transitions: [
+    { name: 'unlock', from: 'locked', to: 'unlocked' },
+  ],
+  methods: {
+    onBeforeUnlock:  ({ from, to }) => hasKey(),          // veto: return false
+    onLeaveLocked:   () => savePosition(),                // side effects
+    onEnterUnlocked: async () => await notifyServer(),    // async support
+    onAfterUnlock:   ({ transition }) => log(transition),
+  },
+});
 ```
 
-# Documentation
+Full lifecycle order, async transitions, data/methods, initialization options
+and error handling are documented in the [docs](docs/) folder:
 
-Read more about
+| Doc | Contents |
+|---|---|
+| [states-and-transitions](docs/states-and-transitions.md) | declaring `from`/`to`, wildcards, multiple states |
+| [lifecycle-events](docs/lifecycle-events.md) | event order, vetoing, async observers |
+| [async-transitions](docs/async-transitions.md) | promises inside the lifecycle |
+| [data-and-methods](docs/data-and-methods.md) | machine-local data and methods |
+| [initialization](docs/initialization.md) | `init` options and deferred start |
+| [error-handling](docs/error-handling.md) | invalid/pending transition handlers |
+| [state-machine-factory](docs/state-machine-factory.md) | many instances from one definition |
+| [state-history](docs/state-history.md) | the history plugin |
+| [visualization](docs/visualization.md) | the visualize plugin (Graphviz DOT) |
+| [upgrading-from-v2](docs/upgrading-from-v2.md) | migrating from the original 2.x |
 
-  * [States and Transitions](docs/states-and-transitions.md)
-  * [Data and Methods](docs/data-and-methods.md)
-  * [Lifecycle Events](docs/lifecycle-events.md)
-  * [Asynchronous Transitions](docs/async-transitions.md)
-  * [Initialization](docs/initialization.md)
-  * [Error Handling](docs/error-handling.md)
-  * [State History](docs/state-history.md)
-  * [Visualization](docs/visualization.md)
-  * [State Machine Factory](docs/state-machine-factory.md)
-  * [Upgrading from 2.x](docs/upgrading-from-v2.md)
+## Plugins
 
-> Note: `StateMachine.apply(obj, options)` **returns a new state machine
-> instance** and does not mutate `obj`. This differs from the upstream 2.x
-> `apply`, which attached the FSM onto the given object.
+Two plugins ship with the library, enabled via the `plugins` option:
 
-# Development
+- **`plugins.history`** — state history with undo/redo navigation
+  (`historyBack`, `historyForward`, `canHistoryBack`, `clearHistory`),
+  capped at 1000 entries by default (`max` option).
+- **`plugins.visualize`** — Graphviz DOT output for instances or factories,
+  with per-transition `dot` attributes (color, ports, label) and safe escaping.
 
-```shell
-npm install
-npm test            # unit tests (jest)
-npm run test:types  # compile-time API checks (defineMachine inference)
-npm run test:consumer  # pack + install + type-check + smoke (CJS & ESM)
-npm run lint
-npm run build       # umd + cjs + es + d.ts
+```javascript
+import { plugins } from '@ihelpee/javascript-state-machine';
+
+const fsm = new StateMachine({
+  /* ... */
+  plugins: [new plugins.history({ max: 100 })],
+});
+
+fsm.historyBack();
+console.log(plugins.visualize(fsm));  // DOT graph
 ```
 
-Versioning: `src/version.ts` is the single source of truth. `package.json` must
-match it; the `version` test enforces this and the release workflow publishes
-only when a `v*` tag matches `package.json`.
+Any object matching the plugin interface works the same way — `configure`,
+`init`, `lifecycle` hooks plus optional `methods` and `properties` mixed into
+every instance. See [docs/contributing.md](docs/contributing.md) for the shape.
 
-# Contributing
+## API summary
 
-You can [Contribute](docs/contributing.md) to this project with issues or pull requests.
+| Member | Description |
+|---|---|
+| `new StateMachine(options)` | create a machine |
+| `StateMachine.factory(constructor, options)` | build a machine class from your own constructor |
+| `StateMachine.apply(instance, options)` | returns a **new** machine instance (does not mutate the input) |
+| `defineMachine(options)` | typed front door with inference (TypeScript) |
+| `fsm.state` | current state (read-only; assign throws) |
+| `fsm.is(state)` | is the machine in this state? |
+| `fsm.can(t, ...args)` / `fsm.cannot(t, ...)` | can transition `t` fire? never throws |
+| `fsm.transitions()` / `allStates()` / `allTransitions()` | introspection |
+| `fsm.observe(event, callback)` | attach observers after construction |
+| `VERSION` | library version string |
 
-# License
+`fire()` return contract: `true` when the transition completed synchronously,
+`false` when a lifecycle observer vetoed it, and a `Promise<boolean>` settling
+with the same values when any observer in the chain is asynchronous.
 
-See [MIT LICENSE](https://github.com/ihelpee/javascript-state-machine/blob/main/LICENSE) file.
+## Requirements
 
-# Contact
+- Node.js 20+ (for the CJS/ESM builds)
+- Browsers: ES2019 (UMD build available at `dist/umd/index.js`, global `StateMachine`)
 
-Maintained by the iHelpee team ([a@ihelpee.com](mailto:a@ihelpee.com)).
-Original library by [Jake Gordon](http://codeincomplete.com/)
-([jake@codeincomplete.com](mailto:jake@codeincomplete.com)).
+## Contributing
+
+Issues and pull requests are welcome. Please read
+[docs/contributing.md](docs/contributing.md) first — it covers the project
+setup, the commands to run before opening a PR, and the release process.
+
+- 🐛 [Report a bug](https://github.com/ihelpee/javascript-state-machine/issues/new?labels=bug)
+- 💡 [Suggest a feature](https://github.com/ihelpee/javascript-state-machine/issues/new?labels=enhancement)
+- 🔓 [Security disclosures](SECURITY.md): please do not open public issues for security reports
+
+## Credits
+
+This library is a fork of
+[javascript-state-machine](https://github.com/jakesgordon/javascript-state-machine)
+by **Jake Gordon** ([@jakesgordon](https://github.com/jakesgordon)), rewritten
+in TypeScript and maintained by the iHelpee team.
+
+All credit for the original design and API belongs to Jake and the original
+project contributors. This fork would not exist without them.
