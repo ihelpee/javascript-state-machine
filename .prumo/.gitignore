@@ -13,3 +13,6 @@ session/
 # Patterns here are relative to this directory: the right exception is "!badge.svg"
 # ("!.prumo/badge.svg" would only work in the repository root .gitignore).
 !badge.svg
+
+# Added by prumo setup / harness sync
+cache/

@@ -28,6 +28,7 @@ Derive boundary interfaces, types, schemas, and DTOs strictly from human intent.
 2. Define frozen, strongly-typed contracts, schemas, and boundary DTOs in .prumo/contract/**.
 3. Do NOT inspect src/** or oracle/** to avoid copying implementation drift into the contract.
 4. Commit contract files independently in Git before any implementation begins.
+5. When presenting a contract for review or approval, summarize its boundary and decisions and link directly to the contract file; do not paste the full contract into chat by default.
 
 ## Gate
 - **Enforced Gate:** `contract-frozen`

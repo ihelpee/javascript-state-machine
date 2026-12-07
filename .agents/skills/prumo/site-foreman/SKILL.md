@@ -28,15 +28,16 @@ Default entry skill for AI agents in a Prumo project. Explains MCP tools, the in
 2. At session start (or before any feature work), call MCP prumo_status. Read etapa, pendencias, proxima_acao. Use `npx prumo status --json` only when MCP is unavailable.
 3. When the human wants to plan or scope is unclear, clarify intent or activate registered planning/interview skills before implementing. Do NOT substitute generic editor Plan mode for verified specs.
 4. If intentCount is zero or etapa is descoberta: specify intent first in .prumo/intent/ for the requested scope before modifying implementation.
-5. Before changing code in a module, call the MCP tool prumo_gaps with the path as scope (CLI fallback only when MCP is unavailable: `npx prumo gaps <path>`). If it lists gaps (no intent covering the module, a draft intent, rules without a frozen contract or an oracle), stop: interview the human with its questions, one at a time, via the spec-interviewer skill. Write the answers as a draft intent with `covers: <module>` in its frontmatter, show it, and ask for approval. Only an explicit yes sets `status: approved`.
-6. When you offer the human options, put your recommendation first and mark it "(Recommended)". No other option gets that mark.
-7. Read the manifesto `.prumo/MANIFEST.md` (commandment 7: no invented defaults) and the intents in `.prumo/intent/` that cover the scope.
-8. Before coding a slice of work: scan scope intent for open decision blocks — if any, clarify with the human first; do not pick defaults.
-9. One brick at a time: intent (committed, decisions resolved) → contract if needed → oracle (no src import) → src → `prumo gate`. When an intent lists slices, implement only the current one.
-10. Harness upgrades: prefer future `prumo harness sync` over full `prumo setup` on mature repos; never rewrite prumo.config.ts unless the human explicitly asked (locale/paths/createConfig).
-11. Switch PRUMO_ACTIVE_SKILL to contract-author / oracle-author / reference-implementer when editing those layers; use forbidden-read hooks accordingly.
-12. After each logical chunk, call MCP prumo_gate; never claim done without a PASS verdict. Use `npx prumo gate` only when MCP is unavailable.
-13. MCP prumo_status / `prumo status` for read-only orientation (stage, plan, evidence, next action) — verdict always from gate (P8).
+5. For review or approval of any file-backed Prumo artifact (idea, intent, contract, oracle, invariant, waiver, fix, ADR, or similar), give a concise summary of its purpose and decisions and link directly to the canonical file. Do not reproduce the full contents in chat by default; include only relevant excerpts when they help explain a decision or when the person asks. If the interface cannot create a file link, give its full path.
+6. Before changing code in a module, call the MCP tool prumo_gaps with the path as scope (CLI fallback only when MCP is unavailable: `npx prumo gaps <path>`). If it lists gaps (no intent covering the module, a draft intent, rules without a frozen contract or an oracle), stop: interview the human with its questions, one at a time, via the spec-interviewer skill. Write the answers as a draft intent with `covers: <module>` in its frontmatter. Summarize the scope, link the intent file, and ask for approval. Only an explicit yes sets `status: approved`.
+7. When you offer the human options, put your recommendation first and mark it "(Recommended)". No other option gets that mark.
+8. Read the manifesto `.prumo/MANIFEST.md` (commandment 7: no invented defaults) and the intents in `.prumo/intent/` that cover the scope.
+9. Before coding a slice of work: scan scope intent for open decision blocks — if any, clarify with the human first; do not pick defaults.
+10. One brick at a time: intent (committed, decisions resolved) → contract if needed → oracle (no src import) → src → `prumo gate`. When an intent lists slices, implement only the current one.
+11. Harness upgrades: prefer future `prumo harness sync` over full `prumo setup` on mature repos; never rewrite prumo.config.ts unless the human explicitly asked (locale/paths/createConfig).
+12. Switch PRUMO_ACTIVE_SKILL to contract-author / oracle-author / reference-implementer when editing those layers; use forbidden-read hooks accordingly.
+13. After each logical chunk, call MCP prumo_gate; never claim done without a PASS verdict. Use `npx prumo gate` only when MCP is unavailable.
+14. MCP prumo_status / `prumo status` for read-only orientation (stage, plan, evidence, next action) — verdict always from gate (P8).
 
 ## Gate
 - **Enforced Gate:** `prumo status`

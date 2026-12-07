@@ -1,10 +1,9 @@
 {
   "mcpServers": {
     "prumo": {
-      "command": "node",
+      "command": "prumo",
       "args": [
-        "-e",
-        "const{createRequire}=require(\"module\");createRequire(process.env.PRUMO_ROOT+\"/no-op.js\")(\"@ihelpee-ai/prumo/mcp-entry\")"
+        "mcp"
       ],
       "env": {
         "PRUMO_ROOT": "/Volumes/dev/ihelpee/fsm"

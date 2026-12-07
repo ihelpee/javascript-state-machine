@@ -29,6 +29,7 @@ Write independent test oracles, fixtures, and golden assertions derived strictly
 3. Import ONLY from .prumo/contract/** and standard testing libraries. NEVER import from src/**.
 4. Do NOT write runtime tests for structural framework invariants covered by Prumo AST gates (e.g. 401 on missing tokens, 400 on omitted DTO fields, or toBeDefined). Focus oracles purely on non-trivial business logic and domain state transitions.
 5. Verify independence: run "prumo gate" to ensure oracle-isolation passes and tests count toward the OII.
+6. When presenting an oracle for review or approval, summarize its covered behavior and link directly to the oracle file; do not paste the full oracle into chat by default.
 
 ## Gate
 - **Enforced Gate:** `oracle-isolation`

@@ -4,7 +4,7 @@ description: Write intents in English with short sentences and one instruction p
 allowed-reads: [".prumo/intent/**",".prumo/idea/**",".prumo/lexicon/dictionary.jsonl",".prumo/lexicon/**"]
 forbidden-reads: ["src/**","oracle/**"]
 emits: ["intent text in English (no verdict of its own)"]
-gate: "prumo plugin lexicon check"
+gate: "prumo lexicon check"
 ---
 
 <!--
@@ -28,8 +28,12 @@ Write intents in English with short sentences and one instruction per sentence. 
 2. Put names that must not be translated (commands, file paths, identifiers, rule ids, product names) in backticks, or in a fenced block for several lines. The checks skip that text, and a translation keeps it unchanged.
 3. Keep each sentence to one instruction. Keep descriptive sentences at 25 words or fewer and procedural sentences at 20 or fewer.
 4. Use the approved terms in .prumo/lexicon/dictionary.jsonl. Propose new terms to the owner; never apply a proposed term as approved.
-5. Run `prumo plugin lexicon check` and fix the findings it reports. Do not claim the text passes any standard; the gate decides.
+5. Run `prumo lexicon check` and review its findings. Apply a correction automatically only when a rule proves that it preserves meaning. The spelling `prumo plugin lexicon check` is a deprecated alias for one release cycle.
+6. For a vocabulary or wording finding that needs judgment, prepare the complete source sentence, document context, and complete alternatives with exact document-language text.
+7. Use the host native question mechanism to present the Prumo contextual interview. Use the reviewer language, or the document language when no preference is stated, and offer a free-text answer.
+8. When translation may change meaning, show the original excerpt and explain the difference in the interview language. Keep the answer as a proposal; do not change historical text.
+9. Do not claim that the text passes any standard; the gate decides.
 
 ## Gate
-- **Enforced Gate:** `prumo plugin lexicon check`
+- **Enforced Gate:** `prumo lexicon check`
 - Run the gate with MCP tool `prumo_gate` to verify invariants and Oracle Independence Index (OII). Use `npx prumo gate` only when MCP is unavailable.

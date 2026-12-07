@@ -1,6 +1,6 @@
 # Prumo Manifesto
 
-This file is the doctrine of Prumo. The harness sync keeps it the same in every project. Do not edit it in a project.
+This file is the doctrine of Prumo. The harness sync keeps it the same in every project.
 
 Ten rules describe how a project built with AI agents works. These rules are not the full set. The details are in the skills and in the automatic checks.
 

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prumo.dev/schemas/core-config.schema.json",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "type": "object"
+    },
+    "testFilePatterns": {
+      "type": "array"
+    },
+    "srcFileExtensions": {
+      "type": "array"
+    },
+    "ignore": {
+      "type": "array"
+    },
+    "typecheckCommand": {
+      "type": "string"
+    },
+    "testCommand": {
+      "type": "string"
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "module"
+              },
+              "package": {
+                "type": "string"
+              },
+              "export": {
+                "type": "string"
+              },
+              "invoke": {
+                "type": "boolean"
+              },
+              "args": {
+                "type": "array"
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "kind",
+              "package"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "rules"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "transport": {
+                "type": "string"
+              },
+              "options": {
+                "type": "object"
+              },
+              "config": {
+                "type": "object"
+              },
+              "timeoutMs": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "engine": {},
+    "extractors": {
+      "type": "array"
+    },
+    "checks": {
+      "type": "array"
+    },
+    "reporters": {
+      "type": "array"
+    },
+    "oiiCriteria": {
+      "type": "array"
+    },
+    "pipeline": {
+      "type": "object",
+      "properties": {
+        "disabled": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pluginOptions": {
+      "type": "object"
+    },
+    "invariants": {
+      "type": "array"
+    },
+    "onDuplicateRule": {
+      "enum": [
+        "error",
+        "project-wins",
+        "plugin-wins"
+      ]
+    },
+    "budget": {
+      "type": "object"
+    },
+    "mutation": {
+      "type": "object"
+    },
+    "oii": {
+      "type": "object"
+    },
+    "gate": {
+      "type": "object"
+    },
+    "agent": {
+      "type": "object"
+    },
+    "ledgerFile": {
+      "type": "string"
+    },
+    "failOnWarn": {
+      "type": "boolean"
+    },
+    "testAudit": {
+      "type": "object"
+    },
+    "context": {
+      "type": "object"
+    },
+    "approval": {
+      "type": "object"
+    },
+    "pluginConcurrency": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "contextCoverage": {
+      "type": "object"
+    },
+    "specSource": {
+      "type": "string"
+    },
+    "prumoVersion": {
+      "type": "string"
+    },
+    "preset": {},
+    "locale": {
+      "type": "string"
+    },
+    "git": {
+      "type": "object",
+      "properties": {
+        "defaultBranch": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {}
+}

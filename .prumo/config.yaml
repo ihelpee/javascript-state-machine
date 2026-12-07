@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=./config.schema.json
 layout:
   src:
     - src
@@ -36,23 +37,6 @@ mutation:
 gate:
   skippedCheckSeverity: error
   skippedPluginSeverity: error
-pipeline:
-  levels:
-    budget: error
-    context-integrity: error
-    contract-frozen: error
-    harness-policy: error
-    intent-schema: error
-    invariants: error
-    lifecycle-files-vs-intent: error
-    mutation: error
-    oracle-isolation: error
-    provenance: error
-    seal-decision: error
-    test-redundancy: error
-    trace: error
-    typecheck: error
-    work-triage: error
 agent:
   writeGuards:
     requireGapConsultation: true
