@@ -10,8 +10,7 @@ Documento derivado via Prumo Architectural Interview em 2026-12-02.
 
 ## Decisão e Autoridade Semântica
 - **Diretriz Aprovada:** Sim, estabelecer contratos congelados e isolamento de oráculos sob .prumo/
-- **Notas de Contexto:** Aprovado via prumo interview (architecture); regras de domínio aprovadas pelo owner na entrevista de gaps de 2026-12-02
-- **Regra de Invariante Associada:** `oracle-no-src`
+- **Notas de Contexto:** Aprovado via prumo interview (architecture); regras de domínio aprovadas pelo owner na entrevista de gaps de 2026-12-02. A lei de isolamento (oráculo nunca importa `src/`) é o check `oracle-isolation` do core — não requer invariante de projeto
 
 ## Regras Invioláveis
 
