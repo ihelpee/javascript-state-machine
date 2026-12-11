@@ -59,7 +59,7 @@ function build<T>(cstor?: GenericConstructor | Record<string, unknown> | undefin
     throw Error(`only object and constructor allowed, got ${typeof cstor}`);
   }
 
-  return class DerivedStateMachine extends chosenBaseClass implements IStateMachine {
+  const result = class DerivedStateMachine extends chosenBaseClass implements IStateMachine {
 
     public _fsm: JSM;
 
@@ -122,6 +122,10 @@ function build<T>(cstor?: GenericConstructor | Record<string, unknown> | undefin
     public onInvalidTransition(this: IStateMachine, t: string, from: string, to: string) { return this._fsm.onInvalidTransition(t, from, to); }
     public onPendingTransition(this: IStateMachine, t: string, from: string, to: string) { return this._fsm.onPendingTransition(t, from, to); }
   }
+  
+  // Cast to satisfy the generic return type - the runtime behavior is correct
+  // even though TypeScript cannot verify that DerivedStateMachine satisfies T & IStateMachine
+  return result as unknown as StateMachineClass<T & IStateMachine>;
 }
 
 const StateMachine = build({});

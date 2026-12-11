@@ -93,14 +93,28 @@ export type TypedMachine<
  *   fsm.state        // 'solid' | 'liquid' | 'none' | string
  *   fsm.melt()       // typed method; fsm.paste() is a compile error
  *   fsm.is('solid')  // state union is accepted
+ *
+ * Custom methods can be declared via the TMethods generic parameter:
+ *
+ *   const fsm = defineMachine<MyData, MyTransitions, { custom(): void }>({
+ *     init: 'a',
+ *     transitions: [...],
+ *     methods: { custom() { /* ... *\/ } }
+ *   });
+ *
+ *   fsm.custom();    // typed method available
  */
 export function defineMachine<
   TData = Record<string, unknown>,
   TTransitions extends readonly Transition[] = Transition[],
+  TMethods extends Record<string, (...args: any[]) => any> = Record<never, never>,
 >(
-  options: Omit<Options, 'transitions'> & { transitions?: TTransitions },
-): TypedMachine<TData, TTransitions> {
+  options: Omit<Options, 'transitions' | 'methods'> & { 
+    transitions?: TTransitions;
+    methods?: TMethods & Options['methods'];
+  },
+): TypedMachine<TData, TTransitions> & TMethods {
   // the dynamic core performs the actual construction; the value of this
   // function is the compile-time view above
-  return new (StateMachineBase as any)(options) as TypedMachine<TData, TTransitions>;
+  return new (StateMachineBase as any)(options) as TypedMachine<TData, TTransitions> & TMethods;
 }

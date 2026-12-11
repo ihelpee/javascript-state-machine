@@ -15,7 +15,7 @@ export interface GenericConstructor {
 // The optional __type marker is how the generic stays referenced (and the
 // eslint no-unused-vars rule satisfied) without affecting the runtime class.
 export type StateMachineClass<T = Record<string, unknown>> = {
-  new(options?: Options | any): IStateMachine;
+  new(...args: any[]): T & IStateMachine;
   version: string;
   apply(instance: any, options?: Options): IStateMachine;
   factory<T2>(...args: [T2, Options] | [Options]): StateMachineClass<T2 & IStateMachine>;

@@ -36,3 +36,18 @@ coverage
 
 # worktrees de trabalho, um por tarefa (Prumo)
 .worktrees/
+
+# Arquivos de trabalho/manutenção (não versionar)
+ANALYSIS-REPORT.md
+SOLVED-ISSUES-SUMMARY.md
+IMPLEMENTATION_SUMMARY.md
+GH-READONLY-COMMANDS.md
+README-FORK.md
+github-responses.md
+github-responses/
+respond-*.sh
+FILE-ANALYSIS.md
+.work/
+
+# Guias de trabalho (não versionar)
+FORK-RELATIONSHIP-GUIDE.md
