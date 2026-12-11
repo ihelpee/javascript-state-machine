@@ -119,8 +119,8 @@ function build<T>(cstor?: GenericConstructor | Record<string, unknown> | undefin
     public transitions(this: IStateMachine)                      { return this._fsm.transitions();                    }
     public allTransitions(this: IStateMachine)                   { return this._fsm.allTransitions();                 }
     public allStates(this: IStateMachine)                        { return this._fsm.allStates();                      }
-    public onInvalidTransition(this: IStateMachine, t: string, from: string, to: string) { return this._fsm.onInvalidTransition(t, from, to); }
-    public onPendingTransition(this: IStateMachine, t: string, from: string, to: string) { return this._fsm.onPendingTransition(t, from, to); }
+    public onInvalidTransition(this: IStateMachine, t: string, from: string, to: string, args?: any | any[]) { return this._fsm.onInvalidTransition(t, from, to, args); }
+    public onPendingTransition(this: IStateMachine, t: string, from: string, to: string, args?: any | any[]) { return this._fsm.onPendingTransition(t, from, to, args); }
   }
   
   // Cast to satisfy the generic return type - the runtime behavior is correct
