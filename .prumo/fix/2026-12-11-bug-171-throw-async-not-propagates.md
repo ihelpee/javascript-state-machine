@@ -2,8 +2,8 @@
 id: 2026-12-11-bug-171-throw-async-not-propagates
 rule: R-oracle-no-src-bug-171-throw-async-not-propagates-001
 amendment: oracle-no-src-bug-171-throw-async-not-propagates-amendment
-oracle: test/async-transitions.test.ts
-branch: main
+oracle: .prumo/oracle/bug-171-throw-async-not-propagates.test.ts
+branch: codex/bug-171-async-errors
 state: open
 ---
 
