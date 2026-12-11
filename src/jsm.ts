@@ -391,8 +391,14 @@ class JSM implements IFsm {
 
         if (result && typeof result.then === 'function') {
           // result is a Promise
-          return result.then(this.observeEvents.bind(this, eventQueue, args, eventName))
-            .catch(this.failTransit.bind(this))
+          return result.then((resolvedValue: any) => {
+            // If the promise resolved with false, halt the transition (same as sync behavior)
+            if (resolvedValue === false) {
+              return this.endTransit(false);
+            }
+            // Otherwise continue with the event queue, passing the resolved value
+            return this.observeEvents(eventQueue, args, eventName, resolvedValue);
+          }).catch(this.failTransit.bind(this))
         } else if (result === false) {
           // Halt the transition
           return this.endTransit(false);
