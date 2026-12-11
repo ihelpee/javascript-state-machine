@@ -24,7 +24,7 @@ describe('Typed custom methods - runtime verification', () => {
         getStatus() { 
           return `Current state: ${this.state}`; 
         },
-        logAction(action: string) {
+        logAction(_action: string) {
           // Just verify it exists and is callable
         },
         onBeforeStart() {
