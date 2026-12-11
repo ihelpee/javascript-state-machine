@@ -26,9 +26,9 @@ Rules for the frontmatter of every idea, intent and block. Use it before writing
 ## Workflow
 1. Every idea, intent and block starts with a frontmatter block between `---` lines.
 2. Required: `id` (iart_ plus 26 lowercase ULID characters, generated once and never reassigned), `author` ("Nome Sobrenome <email>"), `status`, `language`, and `kind` for intents and blocks.
-3. Create artifacts with `prumo idea new <slug>` and `prumo intent init <name>`. They write a valid id. Do not invent ids by hand, and do not reuse the id of another artifact.
+3. Create artifacts with `prumo workflow idea new <slug>` and `prumo workflow intent init <name>`. They write a valid id. Do not invent ids by hand, and do not reuse the id of another artifact.
 4. Link an intent to its idea with `parent: <idea id>`. Link a block to its intent with `parent: <intent id>`. Use `depends-on: [kind, ...]` only in blocks. `from-idea`, `from-intent` and `idea-hash` no longer exist.
-5. Never write `status` by hand. Transitions run through `prumo idea fsm <id> <transition>` and `prumo intent fsm <id> <transition>`. For a block, the id is `<intent-slug>/<kind>`.
+5. Never write `status` by hand. Transitions run through `prumo workflow idea fsm <id> <transition>` and `prumo workflow intent fsm <id> <transition>`. For a block, the id is `<intent-slug>/<kind>`.
 6. Rule ids inside an intent match R-<domain>-NNN and are unique in the project.
 7. Before reporting done, run `prumo lexicon check` and `prumo gate`. Fix each finding it names; its message says how.
 

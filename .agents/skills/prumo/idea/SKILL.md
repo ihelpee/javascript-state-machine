@@ -1,6 +1,6 @@
 ---
 name: prumo/idea
-description: Entry point for new work. Run `prumo idea new <slug>` to write a draft idea with the current branch, then continue with the existing interview of the spec-interviewer skill. The interview does not change.
+description: Entry point for new work. Run `prumo workflow idea new <slug>` to write a draft idea with the current branch, then continue with the existing interview of the spec-interviewer skill. The interview does not change.
 allowed-reads: [".prumo/idea/**",".prumo/intent/**"]
 forbidden-reads: ["src/**","oracle/**"]
 emits: [".prumo/idea/**"]
@@ -16,7 +16,7 @@ gate: "work-triage"
 
 # Prumo Idea (declare new work)
 
-Entry point for new work. Run `prumo idea new <slug>` to write a draft idea with the current branch, then continue with the existing interview of the spec-interviewer skill. The interview does not change.
+Entry point for new work. Run `prumo workflow idea new <slug>` to write a draft idea with the current branch, then continue with the existing interview of the spec-interviewer skill. The interview does not change.
 
 ## Guardrails
 - **Forbidden Reads:** `src/**`, `oracle/**`
@@ -25,9 +25,9 @@ Entry point for new work. Run `prumo idea new <slug>` to write a draft idea with
 
 ## Workflow
 1. Check first whether an existing idea or intent already covers the work. If one covers it, continue that idea instead.
-2. Choose a short kebab-case slug with the person. Run `prumo idea new <slug> --title "<title>"`. The command refuses a slug that exists.
+2. Choose a short kebab-case slug with the person. Run `prumo workflow idea new <slug> --title "<title>"`. The command refuses a slug that exists.
 3. The draft idea records the current branch. Do not switch the branch after this step.
-4. Start the existing interview with the spec-interviewer skill (CLI: `prumo interview`). Follow it without changes: one question at a time, with a prumo:question block before each question.
+4. Start the existing interview with the spec-interviewer skill (CLI: `prumo workflow interview`). Follow it without changes: one question at a time, with a prumo:question block before each question.
 5. The full path applies after the interview: intent, contract and oracle, ADR, code. Only the person gives approval.
 
 ## Gate
