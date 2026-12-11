@@ -3,7 +3,7 @@ id: 2026-12-11-bug-121-incomplete-args
 rule: R-oracle-no-src-bug-121-incomplete-args-001
 amendment: oracle-no-src-bug-121-incomplete-args-amendment
 oracle: test/bug-121-incomplete-args.test.ts
-branch: main
+branch: fix/bug-121-error-handler-args
 state: fixed
 ---
 
