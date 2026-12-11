@@ -8,16 +8,6 @@ import {StateMachineClass, GenericConstructor, IStateMachine} from "./app.types"
 import {State} from "../core.types";
 import {VERSION} from "../version";
 
-function apply(instance: any, options?: Options): IStateMachine {
-  // Check if target is an object or an array
-  if ((typeof instance !== 'object') || Array.isArray(instance))
-    throw Error('StateMachine can only be applied to objects');
-  const cstor = build(instance);
-  const newStance =  new cstor(options);
-  // return newStance as StateMachine & any;
-  return newStance;
-}
-
 /**
  * factory takes in an object or class constructor and inherits the object or class
  * with the state machine class. When there are one argument, it should be the constructor
@@ -65,7 +55,18 @@ function build<T>(cstor?: GenericConstructor | Record<string, unknown> | undefin
 
     public static version  = VERSION;
     public static factory  = factory;
-    public static apply    = apply;
+    public static apply    = function(instance: any, options?: Options): IStateMachine {
+      // Check if target is an object or an array
+      if ((typeof instance !== 'object') || Array.isArray(instance))
+        throw Error('StateMachine can only be applied to objects');
+      
+      // Merge the factory's initOptions with the provided options
+      const mergedOptions = { ...initOptions, ...options };
+      const cstor = build(instance, mergedOptions);
+      const newStance = new cstor();
+      
+      return newStance;
+    };
     public static defaults = {
       wildcard: '*',
       init: {
