@@ -2,8 +2,8 @@
 id: 2026-12-11-bug-174-apply-not-working
 rule: R-module-intents-bug-174-apply-not-working-001
 amendment: module-intents-bug-174-apply-not-working-amendment
-oracle: test/construction.test.ts
-branch: main
+oracle: test/bug-174-apply-not-working.test.ts
+branch: fix/bug-174-apply-not-working
 state: open
 ---
 
