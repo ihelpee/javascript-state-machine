@@ -2,8 +2,8 @@
 id: 2026-12-11-bug-185-async-false-not-cancels
 rule: R-oracle-no-src-bug-185-async-false-not-cancels-001
 amendment: oracle-no-src-bug-185-async-false-not-cancels-amendment
-oracle: test/async-transitions.test.ts
-branch: main
+oracle: test/bug-185-async-false-not-cancels.test.ts
+branch: fix/bug-185-async-false-not-cancels
 state: open
 ---
 
