@@ -4,7 +4,7 @@ description: Before you delegate a task, call the MCP tool prumo_subagent_brief 
 allowed-reads: [".prumo/idea/**",".prumo/intent/**"]
 forbidden-reads: ["src/**","oracle/**"]
 emits: []
-gate: "seal-decision"
+gate: "intent-schema"
 ---
 
 <!--
@@ -31,5 +31,5 @@ Before you delegate a task, call the MCP tool prumo_subagent_brief with the task
 5. Read the report of the subagent. The rules created must be zero. If a rule appears, discard it and ask the owner.
 
 ## Gate
-- **Enforced Gate:** `seal-decision`
+- **Enforced Gate:** `intent-schema`
 - Run the gate with MCP tool `prumo_gate` to verify invariants and Oracle Independence Index (OII). Use `npx prumo gate` only when MCP is unavailable.

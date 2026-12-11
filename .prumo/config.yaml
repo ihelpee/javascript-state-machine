@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=./config.schema.json
+workflow: prumo
 layout:
   src:
     - src
@@ -19,9 +20,8 @@ ledgerFile: .prumo/ledger.json
 testCommand: npm test
 typecheckCommand: npx tsc
 plugins:
-  - kind: module
-    package: "@ihelpee-ai/prumo-community-engine-typescript"
-    invoke: true
+  - id: typescript
+    transport: json-rpc-stdio
 locale: pt-BR
 oii:
   criteria:

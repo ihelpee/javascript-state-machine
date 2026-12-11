@@ -1,6 +1,6 @@
 ---
 name: prumo/idea-consolidator
-description: Write the intent that an idea produces, in English ASD-STE100, linked by from-idea and idea-hash. Never edit the idea and never edit a sealed intent; a changed sealed intent gets a new -vN file.
+description: Write the intent that an idea produces, in English ASD-STE100, linked by parent. Never edit the idea and never edit a sealed intent; a changed sealed intent gets a new -vN file.
 allowed-reads: [".prumo/idea/**",".prumo/intent/**"]
 forbidden-reads: ["src/**","oracle/**"]
 emits: [".prumo/intent/**"]
@@ -16,7 +16,7 @@ gate: "intent-schema"
 
 # Idea Consolidator
 
-Write the intent that an idea produces, in English ASD-STE100, linked by from-idea and idea-hash. Never edit the idea and never edit a sealed intent; a changed sealed intent gets a new -vN file.
+Write the intent that an idea produces, in English ASD-STE100, linked by parent. Never edit the idea and never edit a sealed intent; a changed sealed intent gets a new -vN file.
 
 ## Guardrails
 - **Forbidden Reads:** `src/**`, `oracle/**`
@@ -27,7 +27,7 @@ Write the intent that an idea produces, in English ASD-STE100, linked by from-id
 1. Read the idea in .prumo/idea/** and its body. Do not change the idea file.
 2. Write each decision as a rule with a stable R- id, in English ASD-STE100: short sentences, one instruction per sentence.
 3. Put names that must not be translated (commands, file paths, identifiers, rule ids, product names) in backticks, or in a fenced block for several lines. The checks skip that text, and a translation keeps it unchanged.
-4. Keep the frontmatter that prumo idea consolidate wrote: id, owner, language en, from-idea and idea-hash.
+4. Keep the frontmatter that prumo workflow idea consolidate wrote: id, owner, language en, parent.
 5. If the linked intent has a seal, keep the new file as a new version (-vN). Never edit the sealed file.
 6. Write only affirmations of what holds now. Superseded decisions, strikethroughs, amendment chains and checklists are history: they stay in the idea, never in the intent.
 7. For each rule, state the current behavior in one sentence, with an example and a counterexample. Do not write "amended by" or "superseded by" in the intent.

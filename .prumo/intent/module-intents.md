@@ -1,5 +1,5 @@
 ---
-id: module-intents
+id: iart_01m9kat5f1yaqe3x5qb02arfny
 author: Alex Gotardi <a@ihelpee.com>
 status: approved
 covers: src/app, src/config, src/plugins, src/util

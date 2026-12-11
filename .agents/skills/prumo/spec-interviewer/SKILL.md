@@ -4,7 +4,7 @@ description: Prumo Speckit: the plan / Prompt Zero path. Interactive grill-me in
 allowed-reads: ["src/**",".prumo/constitution.md",".prumo/intent/**","AGENTS.md",".agents/**","docs/**"]
 forbidden-reads: []
 emits: [".prumo/intent/**",".prumo/invariants/**",".prumo/waivers/**"]
-gate: "prumo interview"
+gate: "prumo workflow interview"
 ---
 
 <!--
@@ -36,7 +36,7 @@ Prumo Speckit: the plan / Prompt Zero path. Interactive grill-me interviews to d
 10. If the payload is too large, remove repetition or split it into separate decisions; do not move essential facts outside the question or ask the human to consult external sources. Commentary may announce progress, but must not be the only place containing question context.
 11. When resuming an interrupted interview or correcting its format, preserve answers already given and start at the next unresolved decision. Do not ask an answered decision again unless the human explicitly asks to revisit it.
 12. Load base catalog from `.prumo/speckit/catalog/` (`business-rules`, `ux`, `srs`, `adr`) via `loadLocalizedBlockCatalogs`, plus project-specific questions from `.prumo/speckit/questions/<lang>.yaml`, and read existing per-area learnings from `.prumo/memory/<area>.md` via `loadAreaMemory`.
-13. R-memint-004 (domain discipline): BEFORE telling about a domain, run a coverage query (`prumo context coverage <domain terms>`) and READ the approved intents it names (`status: approved`); also run the decision query (`prumo decision query <domain terms> --layers <layers>`) with the layers that fit the context: `idea,intent` in an idea interview, `intent,contract,oracle` in contract work, and all layers (default) in implementation. State in one line what is already covered by those intents and tell only about the agreed clearance. Skipping this consultation repeats decided boundaries.
+13. R-memint-004 (domain discipline): BEFORE telling about a domain, run a coverage query (`prumo context coverage <domain terms>`) and READ the approved intents it names (`status: approved`); also run the decision query (`prumo workflow decision query <domain terms> --layers <layers>`) with the layers that fit the context: `idea,intent` in an idea interview, `intent,contract,oracle` in contract work, and all layers (default) in implementation. State in one line what is already covered by those intents and tell only about the agreed clearance. Skipping this consultation repeats decided boundaries.
 14. Initialize `FactStore` from `.prumo/idea/<id>.md` answers (`recordFactAnswer`), present the four areas (`business-rules`, `ux`, `srs`, `adr`) letting the user enter or skip any area freely, run `evaluateInterviewQueue(catalog, factStore, area)` to prune contradictory questions (e.g., skipping RLS/RBAC when `auth.enabled` is `false`), and record skipped items as `[-] Q-xxx (skipped: <cause>)`. At the end of each area, record key project learnings in `.prumo/memory/<area>.md` via `recordAreaLearning`.
 15. R-memint-003 (area memory): when an area block ends with a settled choice, record ONE dated line in `.prumo/memory/<area>.md` via `recordAreaLearning(root, area, { summary, sourceIdeaId, recordedAt })` — the summary is the consolidated choice, the source is the working idea id, and the date is today. Curated content only: no hook writes it automatically.
 16. Write planned and follow-up questions in `.prumo/idea/<id>.md` as `- [ ] Q-001: ...` BEFORE asking them. As each answer arrives, mark `- [x] Q-001 -> D-001` (or `[-] Q-001: N/A`). Never open a closing/consolidation question (`isClosingQuestion: true`) while any `- [ ] Q-*` item remains unchecked in the idea file.
@@ -51,5 +51,5 @@ Prumo Speckit: the plan / Prompt Zero path. Interactive grill-me interviews to d
 25. Handoff: tell the human Speckit is complete; next agent step is contract-author and/or oracle-author per intent — then reference-implementer. Call MCP prumo_gate before claiming spec done (CLI fallback only when MCP is unavailable: `npx prumo gate`).
 
 ## Gate
-- **Enforced Gate:** `prumo interview`
+- **Enforced Gate:** `prumo workflow interview`
 - Run the gate with MCP tool `prumo_gate` to verify invariants and Oracle Independence Index (OII). Use `npx prumo gate` only when MCP is unavailable.

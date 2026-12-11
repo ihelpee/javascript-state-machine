@@ -190,6 +190,42 @@
         }
       },
       "additionalProperties": false
+    },
+    "workflow": {
+      "type": "string",
+      "enum": [
+        "minimalista",
+        "prumo"
+      ],
+      "default": "minimalista",
+      "description": "Workflow do projeto. Sem a chave, vale o minimalista embutido no core (D-45). Ver a ideia workflow-runtime."
+    },
+    "output": {
+      "type": "object",
+      "description": "Where the events of each run go (R-stream-005). Default: file .prumo/log/events.jsonl.",
+      "additionalProperties": false,
+      "properties": {
+        "sink": {
+          "enum": [
+            "file",
+            "stderr",
+            "none"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sensitiveEnv": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "additionalProperties": false,

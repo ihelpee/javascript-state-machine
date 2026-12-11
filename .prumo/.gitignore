@@ -16,3 +16,6 @@ session/
 
 # Added by prumo setup / harness sync
 cache/
+
+# Added by prumo setup / harness sync
+log/

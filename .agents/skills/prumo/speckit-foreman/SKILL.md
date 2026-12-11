@@ -24,7 +24,7 @@ Dedicated conductor for Prompt Zero and early feature planning. Enforces that pl
 - **Rationale:** Agents attempting Prompt Zero without Speckit default to hallucinating unverified build plans. This skill routes planning straight into spec-interviewer and speckit_grill_me.md.
 
 ## Workflow
-1. At Prompt Zero (new feature, redesign, or vague user prompt): activate `prumo/spec-interviewer` or run `prumo interview`.
+1. At Prompt Zero (new feature, redesign, or vague user prompt): activate `prumo/spec-interviewer` or run `prumo workflow interview`.
 2. Grill-me rules: one question at a time, with the facts and a recommendation; never pick a default for the human.
 3. Halt all implementation (no edits under src/**, test/**, or oracle/**) until the human specification is committed in .prumo/intent/.
 4. Confirm that open decision markers are resolved before handing off to contract-author.

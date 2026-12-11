@@ -1,6 +1,6 @@
 ---
 name: prumo/site-foreman
-description: Default entry skill for AI agents in a Prumo project. Explains MCP tools, the intent→contract→oracle→src line, and when to stop and ask the human or run prumo interview instead of implementing.
+description: Default entry skill for AI agents in a Prumo project. Explains MCP tools, the intent→contract→oracle→src line, and when to stop and ask the human or run prumo workflow interview instead of implementing.
 allowed-reads: [".prumo/**","docs/**","AGENTS.md",".cursor/rules/**"]
 forbidden-reads: []
 emits: []
@@ -16,7 +16,7 @@ gate: "prumo status"
 
 # Site Foreman (Prumo Onboarding)
 
-Default entry skill for AI agents in a Prumo project. Explains MCP tools, the intent→contract→oracle→src line, and when to stop and ask the human or run prumo interview instead of implementing.
+Default entry skill for AI agents in a Prumo project. Explains MCP tools, the intent→contract→oracle→src line, and when to stop and ask the human or run prumo workflow interview instead of implementing.
 
 ## Guardrails
 - **Forbidden Reads:** None (Anchor unit)
