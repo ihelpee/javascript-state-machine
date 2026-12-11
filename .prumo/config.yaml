@@ -34,6 +34,13 @@ budget:
 mutation:
   enabled: true
   inconclusiveSeverity: error
+  # ts-jest recompiles per mutant in the shadow copy; running mutants in
+  # parallel saturates CPU and every mutant times out (2s budget). Serial
+  # execution keeps each mutant well under budget (~0.8s measured), but the
+  # global budget must cover all mutants sequentially.
+  concurrency: 1
+  perMutantTimeoutMs: 10000
+  timeoutMs: 60000
 gate:
   skippedCheckSeverity: error
   skippedPluginSeverity: error
