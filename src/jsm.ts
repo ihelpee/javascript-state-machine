@@ -211,10 +211,10 @@ class JSM implements IFsm {
     }
 
     if (!to)
-      return this.context.onInvalidTransition(transition, from, to);
+      return this.context.onInvalidTransition(transition, from, to, args);
 
     if (this.isPending())
-      return this.context.onPendingTransition(transition, from, to);
+      return this.context.onPendingTransition(transition, from, to, args);
 
     this.config.addState(to);  // might need to add this state if it's unknown (e.g. conditional transition or goto)
 
@@ -409,8 +409,9 @@ class JSM implements IFsm {
    * @param {string} transition the transition name
    * @param {string} from the original state
    * @param {string|undefined} to anything that is not an non-empty string
+   * @param {any | any[]=} args the arguments received from when user executes the transition (Optional).
    */
-  public onInvalidTransition(this: JSM, transition: string, from: string, to: string): Exception {
+  public onInvalidTransition(this: JSM, transition: string, from: string, to: string, _args?: any | any[]): Exception {
     throw new Exception("transition is invalid in current state", transition, from, to, this.state);
   }
 
@@ -421,8 +422,9 @@ class JSM implements IFsm {
    * @param {string} transition the transition name
    * @param {string} from the original state
    * @param {string|undefined} to anything that is not an non-empty string
+   * @param {any | any[]=} args the arguments received from when user executes the transition (Optional).
    */
-  public onPendingTransition(this: JSM, transition: string, from: string, to: string): Exception {
+  public onPendingTransition(this: JSM, transition: string, from: string, to: string, _args?: any | any[]): Exception {
     throw new Exception("transition is invalid while previous transition is still in progress", transition, from, to, this.state);
   }
 }

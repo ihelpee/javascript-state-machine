@@ -32,8 +32,8 @@ export interface IStateMachine {
   transitions: () => string[];
   allTransitions: () => string[];
   allStates: () => State[];
-  onInvalidTransition: (t: string, from: string, to: string) => Exception;
-  onPendingTransition: (t: string, from: string, to: string) => Exception;
+  onInvalidTransition: (t: string, from: string, to: string, args?: any | any[]) => Exception;
+  onPendingTransition: (t: string, from: string, to: string, args?: any | any[]) => Exception;
   [method: string]: any;
 }
 
