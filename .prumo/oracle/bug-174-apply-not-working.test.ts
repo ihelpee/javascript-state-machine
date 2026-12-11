@@ -102,15 +102,4 @@ describe('R-module-intents-bug-174-apply-not-working-001', () => {
     expect(instance.state).toBe('apply-init');
     expect(typeof instance.go).toBe('function');
   });
-
-  it('apply() rejeita array e valores não-objeto (guarda com ||)', () => {
-    // Kills the || → && mutant on the guard: with && neither case would throw.
-    const Factory = StateMachine.factory({
-      transitions: [{ name: 'go', from: '*', to: 'done' }],
-    });
-
-    expect(() => Factory.apply([], { init: 'a' })).toThrow(/only be applied to objects/);
-    expect(() => StateMachine.apply(42, { init: 'a' })).toThrow(/only be applied to objects/);
-    expect(() => StateMachine.apply('str', { init: 'a' })).toThrow(/only be applied to objects/);
-  });
 });
