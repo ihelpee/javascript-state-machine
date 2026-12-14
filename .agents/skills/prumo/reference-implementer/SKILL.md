@@ -24,10 +24,11 @@ Build the single canonical reference implementation for a pattern family, establ
 - **Rationale:** Establishes the single verified anchor implementation that sibling units follow, preventing divergent patterns across a domain family.
 
 ## Workflow
-1. Ingest .prumo/intent/**, .prumo/contract/**, and external oracle tests under oracle/**.
-2. Implement the primary canonical unit under src/ adhering strictly to the contract.
-3. Verify that the reference unit compiles cleanly and satisfies all external oracle assertions.
-4. This unit becomes the sole trusted anchor for all instantiator agents.
+1. Call MCP `prumo_index_status` (CLI fallback: `prumo index status`); when current, query MCP `prumo_index_query` for intent, contract and oracle or `prumo workflow decision query <scope> --layers intent,contract,oracle`. Read returned approved sources within this skill allowedReads. Do not scan all intent files.
+2. Ingest .prumo/intent/**, .prumo/contract/**, and external oracle tests under oracle/**.
+3. Implement the primary canonical unit under src/ adhering strictly to the contract.
+4. Verify that the reference unit compiles cleanly and satisfies all external oracle assertions.
+5. This unit becomes the sole trusted anchor for all instantiator agents.
 
 ## Gate
 - **Enforced Gate:** `typecheck + oracle-isolation`

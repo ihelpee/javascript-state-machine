@@ -1,9 +1,9 @@
 ---
 name: prumo/lexicon-language
-description: Write intents in English with short sentences and one instruction per sentence. Use the approved vocabulary. Never state that a text meets any external standard; the gate reports the countable findings.
-allowed-reads: [".prumo/intent/**",".prumo/idea/**",".prumo/lexicon/dictionary.jsonl",".prumo/lexicon/**"]
+description: Write governance prose in the language and standard the workflow stage declares. Use short sentences and one instruction per sentence. Do not state that a text meets any external standard; the gate reports the countable findings.
+allowed-reads: [".prumo/intent/**",".prumo/idea/**",".prumo/lexicon/**"]
 forbidden-reads: ["src/**","oracle/**"]
-emits: ["intent text in English (no verdict of its own)"]
+emits: ["governance prose in the language of the stage (no verdict of its own)"]
 gate: "prumo lexicon check"
 ---
 
@@ -16,23 +16,35 @@ gate: "prumo lexicon check"
 
 # Lexicon Language
 
-Write intents in English with short sentences and one instruction per sentence. Use the approved vocabulary. Never state that a text meets any external standard; the gate reports the countable findings.
+Write governance prose in the language and standard the workflow stage declares. Use short sentences and one instruction per sentence. Do not state that a text meets any external standard; the gate reports the countable findings.
 
 ## Guardrails
 - **Forbidden Reads:** `src/**`, `oracle/**`
-- **Allowed Reads:** `.prumo/intent/**`, `.prumo/idea/**`, `.prumo/lexicon/dictionary.jsonl`, `.prumo/lexicon/**`
-- **Rationale:** Intents are the source of rules, so they are written in English with short, one-instruction sentences. The skill gives judgment guidance only; the gate is the only source of the verdict (R-lexlang-013).
+- **Allowed Reads:** `.prumo/intent/**`, `.prumo/idea/**`, `.prumo/lexicon/**`
+- **Rationale:** The lexicon machine serves the workflows that declare it (idea workflow-runtime, amendment 9.1): each stage declares the prose it judges, and the project may override it. The skill gives judgment guidance only; the gate is the only source of the verdict (R-lexlang-013, R-wfruntime-028).
 
 ## Workflow
-1. Write the intent in English with `language: en` in the frontmatter.
-2. Put names that must not be translated (commands, file paths, identifiers, rule ids, product names) in backticks, or in a fenced block for several lines. The checks skip that text, and a translation keeps it unchanged.
-3. Keep each sentence to one instruction. Keep descriptive sentences at 25 words or fewer and procedural sentences at 20 or fewer.
-4. Use the approved terms in .prumo/lexicon/dictionary.jsonl. Propose new terms to the owner; never apply a proposed term as approved.
-5. Run `prumo lexicon check` and review its findings. Apply a correction automatically only when a rule proves that it preserves meaning. The spelling `prumo plugin lexicon check` is a deprecated alias for one release cycle.
-6. For a vocabulary or wording finding that needs judgment, prepare the complete source sentence, document context, and complete alternatives with exact document-language text.
-7. Use the host native question mechanism to present the Prumo contextual interview. Use the reviewer language, or the document language when no preference is stated, and offer a free-text answer.
-8. When translation may change meaning, show the original excerpt and explain the difference in the interview language. Keep the answer as a proposal; do not change historical text.
-9. Do not claim that the text passes any standard; the gate decides.
+1. Read the prose the stage declares before writing: `prose.language` and `prose.standard` in the project config, or the stage declaration of the active bundle. A stage that declares no prose is outside the lexicon (R-wfruntime-028).
+2. Declare that language in the artifact frontmatter (`language: <tag>`). An artifact without the field is outside the scope of the check and of the fix; the fix never adds it for you (R-wfruntime-031).
+3. Put names that must not be translated (commands, file paths, identifiers, rule ids, product names) in backticks, or in a fenced block for several lines. The checks skip that text, and a translation keeps it unchanged.
+4. Countable rules of the standard, apply them while writing and not after (R-wfruntime-029):
+5.   - ASD-STE100: at most 25 words in a descriptive sentence and 20 in a procedural one; at most 6 sentences per paragraph; no semicolon outside code; no contraction from a fixed list (do not, cannot, it is ...).
+6.   - PTC (pt-BR): decimal separator is a comma (`1,5`, not `1.5`) and thousands use a dot; no hyphen before s or r (`micro-ondas` becomes `microondas`); avoid "o mesmo" as a pronoun — repeat the term or use "isto" or "este".
+7. Use the approved terms of the dictionary of the language you write: `.prumo/lexicon/<language>/*.jsonl`. Rows at the lexicon root apply to every language. Propose new terms to the owner; never apply a proposed term as approved.
+8. A dictionary row can declare when it applies (`when`). `not-followed-by: case` exempts a compound such as "use case" from a row that means the verb. Read the condition before avoiding a term everywhere.
+9. Check the text you just wrote before you move on, not at the end of the task: `prumo lexicon check --root . --file <path>`. It reads one file and costs one process, so writing, checking and correcting in place is faster than a full gate run per draft. Run `prumo lexicon terms --language <tag>` when you start a text to see the avoided terms of that language.
+10. Apply a correction automatically only when a rule proves that it preserves meaning. `prumo lexicon fix --file <path>` applies the deterministic ones; the semantic ones stay for the contextual interview. The spelling `prumo plugin lexicon check` is a deprecated alias for one release cycle.
+11. For a vocabulary or wording finding that needs judgment, prepare the complete source sentence, document context, and complete alternatives with exact document-language text.
+12. Use the host native question mechanism to present the Prumo contextual interview. Use the reviewer language, or the document language when no preference is stated, and offer a free-text answer.
+13. When translation may change meaning, show the original excerpt and explain the difference in the interview language. Keep the answer as a proposal; do not change historical text.
+14. Do not claim that the text passes any standard; the gate decides.
+
+## Project Configuration
+This project declares the following prose configurations:
+- **intent**: en, standard ASD-STE100
+
+
+Use these values when writing governance prose. The gate reports findings based on this configuration.
 
 ## Gate
 - **Enforced Gate:** `prumo lexicon check`
