@@ -387,7 +387,16 @@ class JSM implements IFsm {
 
       // Execute the observer
       if (eventName) {
-        const result = observer[eventName](...args);
+        // A synchronous throw from an observer must clear the pending flag
+        // before propagating (same contract as the async path via
+        // failTransit), otherwise the machine stays stuck "pending" and
+        // every later transition reports onPendingTransition (#171 sync twin)
+        let result: any;
+        try {
+          result = observer[eventName](...args);
+        } catch (error: any) {
+          this.failTransit(error);
+        }
 
         if (result && typeof result.then === 'function') {
           // result is a Promise
