@@ -24,12 +24,13 @@ Write independent test oracles, fixtures, and golden assertions derived strictly
 - **Rationale:** Tests written by reading implementation become mirrors that replicate implementation bugs. Independent tests must derive expectations strictly from intent and contracts.
 
 ## Workflow
-1. Read business intent from .prumo/intent/** and frozen interfaces from .prumo/contract/**.
-2. Write external test oracles, property checks, and golden assertions under oracle/**.
-3. Import ONLY from .prumo/contract/** and standard testing libraries. NEVER import from src/**.
-4. Do NOT write runtime tests for structural framework invariants covered by Prumo AST gates (e.g. 401 on missing tokens, 400 on omitted DTO fields, or toBeDefined). Focus oracles purely on non-trivial business logic and domain state transitions.
-5. Verify independence: run "prumo gate" to ensure oracle-isolation passes and tests count toward the OII.
-6. When presenting an oracle for review or approval, summarize its covered behavior and link directly to the oracle file; do not paste the full oracle into chat by default.
+1. Call MCP `prumo_index_status` (CLI fallback: `prumo index status`); when current, query MCP `prumo_index_query` or `prumo workflow intent coverage <scope>`. Read only approved intent and contract sources returned, within this skill allowedReads. Do not scan all intent files.
+2. Read business intent from .prumo/intent/** and frozen interfaces from .prumo/contract/**.
+3. Write external test oracles, property checks, and golden assertions under oracle/**.
+4. Import ONLY from .prumo/contract/** and standard testing libraries. NEVER import from src/**.
+5. Do NOT write runtime tests for structural framework invariants covered by Prumo AST gates (e.g. 401 on missing tokens, 400 on omitted DTO fields, or toBeDefined). Focus oracles purely on non-trivial business logic and domain state transitions.
+6. Verify independence: run "prumo gate" to ensure oracle-isolation passes and tests count toward the OII.
+7. When presenting an oracle for review or approval, summarize its covered behavior and link directly to the oracle file; do not paste the full oracle into chat by default.
 
 ## Gate
 - **Enforced Gate:** `oracle-isolation`

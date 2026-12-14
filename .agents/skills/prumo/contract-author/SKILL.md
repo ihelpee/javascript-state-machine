@@ -24,11 +24,12 @@ Derive boundary interfaces, types, schemas, and DTOs strictly from human intent.
 - **Rationale:** Contracts must be derived from intent, never copied from implementation. Reading implementation allows unverified code to define the specification.
 
 ## Workflow
-1. Consult .prumo/intent/** for human domain specifications, business rules, and constraints.
-2. Define frozen, strongly-typed contracts, schemas, and boundary DTOs in .prumo/contract/**.
-3. Do NOT inspect src/** or oracle/** to avoid copying implementation drift into the contract.
-4. Commit contract files independently in Git before any implementation begins.
-5. When presenting a contract for review or approval, summarize its boundary and decisions and link directly to the contract file; do not paste the full contract into chat by default.
+1. Call MCP `prumo_index_status` (CLI fallback: `prumo index status`); when current, query MCP `prumo_index_query` or `prumo workflow intent coverage <scope>`. Read only the approved intents returned. Do not scan all intent files.
+2. Consult .prumo/intent/** for human domain specifications, business rules, and constraints.
+3. Define frozen, strongly-typed contracts, schemas, and boundary DTOs in .prumo/contract/**.
+4. Do NOT inspect src/** or oracle/** to avoid copying implementation drift into the contract.
+5. Commit contract files independently in Git before any implementation begins.
+6. When presenting a contract for review or approval, summarize its boundary and decisions and link directly to the contract file; do not paste the full contract into chat by default.
 
 ## Gate
 - **Enforced Gate:** `contract-frozen`

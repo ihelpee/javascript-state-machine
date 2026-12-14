@@ -71,3 +71,6 @@ README-TRABALHO.md
 RESUMO-FINAL.txt
 START-HERE.txt
 WORK-STRUCTURE-SUMMARY.md
+
+# Machine-local MCP config (prumo rewrites PRUMO_ROOT per worktree)
+.mcp.json

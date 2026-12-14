@@ -24,14 +24,15 @@ Entry point for a fix. Find the rule that the code breaks and run `prumo workflo
 - **Rationale:** A fix without a record and without a regression oracle goes around the method. The fix record names the broken rule, the reproduction, the oracle and the branch, so the gate can check the evidence.
 
 ## Workflow
-1. Reproduce the bug. Write down the expected result and the actual result.
-2. Find the rule that the code breaks: search the approved intents that cover the changed files (`prumo gaps <path>` lists them).
-3. When a rule covers the behavior, run `prumo workflow fix <slug> --rule <R-id> --expected "<text>" --actual "<text>" --oracle <path>`.
-4. When no rule covers the behavior, propose one to three new rules for the intent that covers the files. Run `prumo workflow fix <slug> --amend <intent-id> --new-rule "<text>" --expected "<text>" --actual "<text>" --oracle <path>`. It writes a short amendment in draft.
-5. Summarize the new rule, link the amendment file, and ask for approval with the question tool. Do not write the oracle or the fix before the person approves the rule. There is no full interview.
-6. Write the regression oracle at the path of the fix record. The oracle cites the rule id and fails before the fix.
-7. Then write the fix in its own commit and run `prumo gate`. The gate warns when the oracle is missing or does not cite the rule.
-8. Close the record with `prumo workflow fix <id> fsm close` when the regression oracle cites the rule. Never edit `state` by hand: the gate compares it with the ledger. Do not delete or edit a record that is on main; write a new record and run `prumo workflow fix <old-id> fsm supersede --by <new-id>`. The record stays in .prumo/fix.
+1. Before a fix, call MCP `prumo_index_status` (CLI fallback: `prumo index status`); when current, query MCP `prumo_index_query` for idea, intent, contract and oracle or run `prumo workflow decision query <observed behavior> --layers idea,intent,contract,oracle`, then read the returned approved source artifacts. If stale, recommend MCP `prumo_index_rebuild` (CLI fallback: `prumo index rebuild`) before relying on a negative result.
+2. Reproduce the bug. Write down the expected result and the actual result.
+3. Find the rule that the code breaks: search the approved intents that cover the changed files (`prumo gaps <path>` lists them).
+4. When a rule covers the behavior, run `prumo workflow fix <slug> --rule <R-id> --expected "<text>" --actual "<text>" --oracle <path>`.
+5. When no rule covers the behavior, propose one to three new rules for the intent that covers the files. Run `prumo workflow fix <slug> --amend <intent-id> --new-rule "<text>" --expected "<text>" --actual "<text>" --oracle <path>`. It writes a short amendment in draft.
+6. Summarize the new rule, link the amendment file, and ask for approval with the question tool. Do not write the oracle or the fix before the person approves the rule. There is no full interview.
+7. Write the regression oracle at the path of the fix record. The oracle cites the rule id and fails before the fix.
+8. Then write the fix in its own commit and run `prumo gate`. The gate warns when the oracle is missing or does not cite the rule.
+9. Close the record with `prumo workflow fix <id> fsm close` when the regression oracle cites the rule. Never edit `state` by hand: the gate compares it with the ledger. Do not delete or edit a record that is on main; write a new record and run `prumo workflow fix <old-id> fsm supersede --by <new-id>`. The record stays in .prumo/fix.
 
 ## Gate
 - **Enforced Gate:** `work-triage`

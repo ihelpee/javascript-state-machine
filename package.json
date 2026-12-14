@@ -1,6 +1,6 @@
 {
   "name": "@ihelpee/javascript-state-machine",
-  "description": "A finite state machine library",
+  "description": "A typescript finite state machine library",
   "homepage": "https://github.com/ihelpee/javascript-state-machine",
   "repository": {
     "type": "git",
@@ -13,15 +13,10 @@
     "client"
   ],
   "author": {
-    "name": "Jake Gordon",
-    "email": "jake@codeincomplete.com"
+    "name": "Alex Gotardi",
+    "email": "alexgotardi@gmail.com"
   },
-  "maintainers": [
-    {
-      "name": "Alex Gotardi",
-      "email": "a@ihelpee.com"
-    }
-  ],
+  "maintainers": [],
   "license": "MIT",
   "sideEffects": false,
   "main": "./dist/cjs/index.js",
