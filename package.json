@@ -39,7 +39,7 @@
     "node": ">=20"
   },
   "directories": {},
-  "version": "3.0.2",
+  "version": "3.2.0",
   "scripts": {
     "build": "rimraf dist && rollup -c && tsc -p tsconfig.types.json",
     "build:prod": "rimraf dist && rollup -c --environment NODE_ENV:production",
