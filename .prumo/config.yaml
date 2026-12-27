@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./config.schema.json
-workflow: prumo
-layout:
-  src:
+workflow: bmad
+artifacts:
+  source:
     - src
   oracle:
     - .prumo/oracle
@@ -19,7 +19,8 @@ testFilePatterns:
 ledgerFile: .prumo/ledger.json
 testCommand: npm test
 typecheckCommand: npx tsc
-plugins:
+plugins: []
+engines:
   - id: typescript
     transport: json-rpc-stdio
 locale: pt-BR

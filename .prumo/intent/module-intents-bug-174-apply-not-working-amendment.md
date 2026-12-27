@@ -2,7 +2,8 @@
 id: iart_01m9kdpj3frp3k7ckgcv3wqf49
 kind: intent
 status: approved
-author: Alex Gotardi <a@ihelpee.com>
+severity: functional
+author: Alex Gotardi
 linked-to: .prumo/intent/module-intents.md
 ---
 
@@ -10,8 +11,6 @@ linked-to: .prumo/intent/module-intents.md
 
 A person approves each rule before the oracle and the fix.
 
-<!-- prumo:rule id="R-module-intents-bug-174-apply-not-working-001" -->
-### apply() deve mixar todos os métodos de transição no objeto retornado, assim como new StateMachine() faz
+### R-module-intents-bug-174-apply-not-working-001 — apply() deve mixar todos os métodos de transição no objeto retornado, assim como new StateMachine() faz
 
 apply() deve mixar todos os métodos de transição no objeto retornado, assim como new StateMachine() faz
-<!-- /prumo:rule -->

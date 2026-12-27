@@ -1,10 +1,79 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://prumo.dev/schemas/core-config.schema.json",
+  "$id": "https://ihelpee.com/prumo/schemas/core-config.schema.json",
   "type": "object",
   "properties": {
-    "layout": {
-      "type": "object"
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "intent": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contract": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "oracle": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "waivers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "path"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifacts": {
+            "$ref": "#/$defs/artifactPaths"
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "testFilePatterns": {
       "type": "array"
@@ -20,6 +89,9 @@
     },
     "testCommand": {
       "type": "string"
+    },
+    "engines": {
+      "type": "array"
     },
     "plugins": {
       "type": "array",
@@ -100,17 +172,22 @@
         ]
       }
     },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "The agents that the project uses, by the id of the agent package. `agents` is the common format, which needs no package. Without this key, Prumo keeps the agents that it installed before."
+    },
     "engine": {},
     "extractors": {
       "type": "array"
     },
+    "interviewCatalogs": {
+      "type": "array"
+    },
     "checks": {
-      "type": "array"
-    },
-    "reporters": {
-      "type": "array"
-    },
-    "oiiCriteria": {
       "type": "array"
     },
     "pipeline": {
@@ -179,6 +256,14 @@
         "standard": {
           "type": "string",
           "description": "Standard de língua controlada da prosa (ex.: ASD-STE100, PTC). Sem a chave, derivado do idioma."
+        },
+        "dictionaries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "description": "Dicionários privados da checagem de palavras. Os arquivos ficam em ~/.config/prumo/lexicon/<idioma>/<nome>.jsonl, fora do repositório."
         }
       }
     },
@@ -210,16 +295,49 @@
     },
     "workflow": {
       "type": "string",
-      "enum": [
-        "minimalista",
-        "prumo"
-      ],
-      "default": "minimalista",
-      "description": "Workflow do projeto. Sem a chave, vale o minimalista embutido no core (D-45). Ver a ideia workflow-runtime."
+      "default": "minimal",
+      "description": "Project workflow id. Without this key, the embedded minimal workflow applies. Built-in: minimal. External bundles (plumb, gsd, bmad, and any future one) resolve from installed packages by id."
+    },
+    "permissions": {
+      "type": "object",
+      "description": "Restrições locais de leitura, escrita, busca e execução por etapa. Este bloco só pode remover grants do workflow.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "execute": {
+            "const": false
+          },
+          "artifacts": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "read": {
+                  "const": false
+                },
+                "write": {
+                  "const": false
+                },
+                "search": {
+                  "const": false
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "output": {
       "type": "object",
-      "description": "Where the events of each run go (R-stream-005). Default: file .prumo/log/events.jsonl.",
+      "description": "Where the events of each run go. Default: file .prumo/log/events.jsonl.",
       "additionalProperties": false,
       "properties": {
         "sink": {
@@ -246,7 +364,7 @@
     },
     "modules": {
       "type": "object",
-      "description": "Named oracle modules (R-oracles-005). Each module discovers oracles only inside its root.",
+      "description": "Named oracle modules. Each module discovers oracles only inside its root.",
       "additionalProperties": {
         "type": "object",
         "properties": {
@@ -301,7 +419,7 @@
     },
     "oracles": {
       "type": "object",
-      "description": "Default executor options for prumo gate --oracles (R-oracles-012).",
+      "description": "Default executor options for prumo gate --oracles.",
       "properties": {
         "pool": {
           "enum": [
@@ -347,8 +465,163 @@
         }
       },
       "additionalProperties": false
+    },
+    "speckit": {
+      "type": "object",
+      "description": "Overrides where the speckit interview catalogs of the active workflow are read (relative to the project root).",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "graph": {
+      "type": "object",
+      "properties": {
+        "reach": {
+          "type": "object",
+          "properties": {
+            "widespread": {
+              "type": "object",
+              "properties": {
+                "direct": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "large": {
+              "type": "object",
+              "properties": {
+                "direct": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "limited": {
+              "type": "object",
+              "properties": {
+                "direct": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "description": "Issue check options (R-issue-010).",
+      "properties": {
+        "missing": {
+          "type": "string",
+          "enum": [
+            "warn",
+            "error"
+          ],
+          "default": "warn",
+          "description": "Severity of new work that has no issue. With error, the gate fails."
+        }
+      },
+      "additionalProperties": false
+    },
+    "trace": {
+      "type": "object",
+      "description": "Trace check options (R-proof-gate-001).",
+      "properties": {
+        "proofSeverity": {
+          "type": "string",
+          "enum": [
+            "warn",
+            "error"
+          ],
+          "default": "warn",
+          "description": "Severity of trace-rule-without-proof when a rule has a frozen contract and an oracle but no @prumo:proof link in any oracle."
+        },
+        "approvedReferences": {
+          "type": "string",
+          "enum": [
+            "off",
+            "error"
+          ],
+          "default": "off",
+          "description": "With error, a contract or an oracle can refer only to a rule of an approved intent, and each oracle names its rule. The active workflow says which intents are approved."
+        }
+      },
+      "additionalProperties": false
     }
   },
-  "additionalProperties": false,
-  "$defs": {}
+  "$defs": {
+    "artifactPaths": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "intent": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contract": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "oracle": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "waivers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
 }

@@ -27,7 +27,8 @@ Entry point for new work. Run `prumo workflow idea new <slug>` to write a draft 
 1. Check first whether an existing idea or intent already covers the work. If one covers it, continue that idea instead.
 2. Choose a short kebab-case slug with the person. Run `prumo workflow idea new <slug> --title "<title>"`. The command refuses a slug that exists.
 3. The draft idea records the current branch. Do not switch the branch after this step.
-4. Start the existing interview with the spec-interviewer skill (CLI: `prumo workflow interview`). Follow it without changes: one question at a time, with a prumo:question block before each question.
+<<<<<<< Updated upstream
+4. Start the existing interview with the spec-interviewer skill (CLI: `prumo workflow interview`). Follow it without changes: one question at a time, with a prumo:question block before each question. On free-form (write-in) answers, record the confirmed user intent without guessing rather than the raw text.
 5. Write the idea in the language of the person and declare it in the frontmatter (`language: <tag>`). The idea is not normative and the gate checks no idea (R-idea-002), so write for the reader, not for a rule.
 6. An idea becomes rules later: the intent that comes from it follows the standard of its stage (ASD-STE100 for English, PTC for pt-BR). Write the idea close to that shape so the consolidation costs less: short sentences, one instruction per sentence, no semicolon outside code. Do not load the dictionaries to do this; the countable rules are few and the gate reports them.
 7. The full path applies after the interview: intent, contract and oracle, ADR, code. Only the person gives approval.

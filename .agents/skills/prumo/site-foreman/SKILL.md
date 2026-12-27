@@ -35,7 +35,8 @@ Default entry skill for AI agents in a Prumo project. Explains MCP tools, the in
 9. Read the manifesto `.prumo/MANIFEST.md` (commandment 7: no invented defaults) and the intents in `.prumo/intent/` that cover the scope.
 10. Before coding a slice of work: scan scope intent for open decision blocks — if any, clarify with the human first; do not pick defaults.
 11. One brick at a time: intent (committed, decisions resolved) → contract if needed → oracle (no src import) → src → `prumo gate`. When an intent lists slices, implement only the current one.
-12. Harness upgrades: prefer future `prumo harness sync` over full `prumo setup` on mature repos; never rewrite prumo.config.ts unless the human explicitly asked (locale/paths/createConfig).
+<<<<<<< Updated upstream
+12. Harness upgrades: prefer `prumo harness sync` over full `prumo setup` on mature repos; do not rewrite `.prumo/config.yaml` unless the human explicitly asked to change its settings.
 13. Switch PRUMO_ACTIVE_SKILL to contract-author / oracle-author / reference-implementer when editing those layers; use forbidden-read hooks accordingly.
 14. After each logical chunk, call MCP prumo_gate; never claim done without a PASS verdict. Use `npx prumo gate` only when MCP is unavailable.
 15. MCP prumo_status / `prumo status` for read-only orientation (stage, plan, evidence, next action) — verdict always from gate (P8).

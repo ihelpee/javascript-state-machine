@@ -6,6 +6,7 @@ ledger.json
 # Derived SQLite indexes, rebuilt from the governance files
 lifecycle-index.sqlite*
 coverage-index.sqlite*
+index-cache.sqlite*
 # Local session evidence (prumo gaps consultations)
 session/
 

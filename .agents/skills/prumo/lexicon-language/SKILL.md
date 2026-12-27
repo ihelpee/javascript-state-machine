@@ -39,13 +39,6 @@ Write governance prose in the language and standard the workflow stage declares.
 13. When translation may change meaning, show the original excerpt and explain the difference in the interview language. Keep the answer as a proposal; do not change historical text.
 14. Do not claim that the text passes any standard; the gate decides.
 
-## Project Configuration
-This project declares the following prose configurations:
-- **intent**: en, standard ASD-STE100
-
-
-Use these values when writing governance prose. The gate reports findings based on this configuration.
-
 ## Gate
 - **Enforced Gate:** `prumo lexicon check`
 - Run the gate with MCP tool `prumo_gate` to verify invariants and Oracle Independence Index (OII). Use `npx prumo gate` only when MCP is unavailable.

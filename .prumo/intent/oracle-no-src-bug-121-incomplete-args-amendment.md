@@ -2,7 +2,8 @@
 id: iart_01m9kdpfk6wsdvrttv1tst69wf
 kind: intent
 status: approved
-author: Alex Gotardi <a@ihelpee.com>
+severity: functional
+author: Alex Gotardi
 linked-to: .prumo/intent/oracle-no-src.md
 ---
 
@@ -10,8 +11,6 @@ linked-to: .prumo/intent/oracle-no-src.md
 
 A person approves each rule before the oracle and the fix.
 
-<!-- prumo:rule id="R-oracle-no-src-bug-121-incomplete-args-001" -->
-### Handlers de erro (onInvalidTransition, onPendingTransition) devem receber os argumentos da transição como quarto parâmetro
+### R-oracle-no-src-bug-121-incomplete-args-001 — Handlers de erro (onInvalidTransition, onPendingTransition) devem receber os argumentos da transição como quarto parâmetro
 
 Handlers de erro (onInvalidTransition, onPendingTransition) devem receber os argumentos da transição como quarto parâmetro
-<!-- /prumo:rule -->
