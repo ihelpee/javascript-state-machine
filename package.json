@@ -53,8 +53,6 @@
     "test:types": "tsc -p test/types/tsconfig.json"
   },
   "devDependencies": {
-    "@ihelpee-ai/prumo-community-engine-typescript": "^1.0.0-rc.148",
-    "@ihelpee-ai/prumo-workflow-bmad": "^1.0.0-rc.148",
     "@rollup/plugin-commonjs": "^28.0.9",
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^15.3.1",
@@ -79,9 +77,6 @@
   },
   "bugs": {
     "url": "https://github.com/ihelpee/javascript-state-machine/issues"
-  },
-  "dependencies": {
-    "@ihelpee-ai/prumo": "^1.0.0-rc.148"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
