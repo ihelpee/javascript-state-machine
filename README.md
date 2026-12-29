@@ -1,5 +1,19 @@
 # @ihelpee/javascript-state-machine
 
+> [!WARNING]
+> **This library is deprecated.** Its successor is
+> **[@ihelpee/fsm](https://www.npmjs.com/package/@ihelpee/fsm)** — the same
+> finite state machine semantics, now the reference core of a multi-language
+> monorepo (TypeScript, Go, Rust, Python, Ruby, PHP, Kotlin, Swift and more),
+> with a shared contract and parity suite across all implementations.
+>
+> ```shell
+> npm install @ihelpee/fsm
+> ```
+>
+> See the [successor repository](https://github.com/ihelpee/fsm) for the
+> full documentation. This package will receive no further feature updates.
+
 A finite state machine library for JavaScript and TypeScript.
 
 Define states, define transitions, get a machine. The library is tiny
